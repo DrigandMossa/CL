@@ -1,0 +1,520 @@
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../data/syllabary.dart';
+import '../models/exercise.dart';
+import '../state/progress.dart';
+import '../theme.dart';
+import 'trace_pad.dart';
+
+/// Common interface the lesson screen uses to check any exercise.
+abstract class ExerciseViewState<T extends StatefulWidget> extends State<T> {
+  bool get ready;
+  Future<bool> evaluate();
+
+  /// Shown under "Correct answer" when the learner gets it wrong.
+  String? get correction => null;
+
+  /// Extra teaching note shown after checking.
+  String? get note => null;
+
+  /// Set once checked; views stop accepting input.
+  bool locked = false;
+}
+
+Widget buildExerciseView(Exercise e, GlobalKey key, VoidCallback onChanged) => switch (e) {
+  InfoCard() => InfoCardView(key: key, card: e),
+  Choice() => ChoiceView(key: key, ex: e, onChanged: onChanged),
+  MatchPairs() => MatchView(key: key, ex: e, onChanged: onChanged),
+  BuildWord() => BuildWordView(key: key, ex: e, onChanged: onChanged),
+  TraceTask() => TraceView(key: key, ex: e, onChanged: onChanged),
+};
+
+class _Prompt extends StatelessWidget {
+  const _Prompt(this.text);
+  final String text;
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 20),
+    child: Text(text, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+  );
+}
+
+// ---------------------------------------------------------------- Info card
+
+class InfoCardView extends StatefulWidget {
+  const InfoCardView({super.key, required this.card});
+  final InfoCard card;
+  @override
+  State<InfoCardView> createState() => _InfoCardViewState();
+}
+
+class _InfoCardViewState extends ExerciseViewState<InfoCardView> {
+  @override
+  bool get ready => true;
+  @override
+  Future<bool> evaluate() async => true;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.card;
+    final scheme = Theme.of(context).colorScheme;
+    final lines = c.big?.split('\n') ?? const [];
+    final bigSize = lines.length > 1 ? 44.0 : (c.big != null && c.big!.runes.length > 4 ? 56.0 : 110.0);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            if (c.isNew)
+              Container(
+                margin: const EdgeInsets.only(right: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(20)),
+                child: const Text(
+                  'NEW',
+                  style: TextStyle(fontWeight: FontWeight.w800, color: Colors.white, fontSize: 12),
+                ),
+              ),
+            Expanded(
+              child: Text(
+                c.title,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        if (c.big != null)
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 12),
+            decoration: BoxDecoration(
+              color: scheme.primaryContainer.withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Column(
+              children: [
+                for (final l in lines)
+                  Text(
+                    l,
+                    textAlign: TextAlign.center,
+                    style: cherokeeStyle(bigSize, color: scheme.onPrimaryContainer),
+                  ),
+                if (c.subtitle != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    c.subtitle!,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(color: scheme.primary, fontWeight: FontWeight.w700),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        if (c.body != null) ...[
+          const SizedBox(height: 20),
+          Text(c.body!, style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5)),
+        ],
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------- Choice
+
+class ChoiceView extends StatefulWidget {
+  const ChoiceView({super.key, required this.ex, required this.onChanged});
+  final Choice ex;
+  final VoidCallback onChanged;
+  @override
+  State<ChoiceView> createState() => _ChoiceViewState();
+}
+
+class _ChoiceViewState extends ExerciseViewState<ChoiceView> {
+  int? selected;
+
+  @override
+  bool get ready => selected != null;
+  @override
+  Future<bool> evaluate() async => selected == widget.ex.correct;
+  @override
+  String? get correction => widget.ex.options[widget.ex.correct];
+  @override
+  String? get note => widget.ex.note;
+
+  @override
+  Widget build(BuildContext context) {
+    final ex = widget.ex;
+    final scheme = Theme.of(context).colorScheme;
+    Widget option(int i) {
+      final isSel = selected == i;
+      final showRight = locked && i == ex.correct;
+      final showWrong = locked && isSel && i != ex.correct;
+      final border = showRight
+          ? AppColors.good
+          : showWrong
+          ? AppColors.bad
+          : isSel
+          ? scheme.secondary
+          : scheme.outlineVariant;
+      return Material(
+        color: isSel ? scheme.secondaryContainer.withValues(alpha: 0.6) : scheme.surfaceContainerLowest,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: border, width: isSel || showRight ? 3 : 2),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: locked
+              ? null
+              : () {
+                  setState(() => selected = i);
+                  widget.onChanged();
+                },
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: ex.cherokeeOptions ? 10 : 18),
+            child: Text(
+              ex.options[i],
+              textAlign: ex.cherokeeOptions ? TextAlign.center : TextAlign.start,
+              style: ex.cherokeeOptions
+                  ? cherokeeStyle(ex.options[i].runes.length > 2 ? 34 : 48)
+                  : Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Prompt(ex.prompt),
+        if (ex.big != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 24),
+            child: Center(
+              child: Text(
+                ex.big!,
+                textAlign: TextAlign.center,
+                style: ex.bigIsCherokee
+                    ? cherokeeStyle(ex.big!.runes.length > 3 ? 56 : 96, color: scheme.primary)
+                    : Theme.of(context).textTheme.displayMedium
+                          ?.copyWith(color: scheme.primary, fontWeight: FontWeight.w800),
+              ),
+            ),
+          ),
+        if (ex.cherokeeOptions)
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 1.6,
+            children: [for (var i = 0; i < ex.options.length; i++) option(i)],
+          )
+        else
+          for (var i = 0; i < ex.options.length; i++)
+            Padding(padding: const EdgeInsets.only(bottom: 12), child: option(i)),
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------- Match pairs
+
+class MatchView extends StatefulWidget {
+  const MatchView({super.key, required this.ex, required this.onChanged});
+  final MatchPairs ex;
+  final VoidCallback onChanged;
+  @override
+  State<MatchView> createState() => _MatchViewState();
+}
+
+class _MatchViewState extends ExerciseViewState<MatchView> {
+  late final List<int> left = List.generate(widget.ex.pairs.length, (i) => i)..shuffle();
+  late final List<int> right = List.generate(widget.ex.pairs.length, (i) => i)..shuffle();
+  final Set<int> matched = {};
+  int? selLeft, selRight;
+  int? wrongLeft, wrongRight;
+
+  @override
+  bool get ready => matched.length == widget.ex.pairs.length;
+  @override
+  Future<bool> evaluate() async => true;
+
+  void _tap(bool isLeft, int pair) {
+    if (locked || matched.contains(pair)) return;
+    setState(() {
+      wrongLeft = wrongRight = null;
+      if (isLeft) {
+        selLeft = pair;
+      } else {
+        selRight = pair;
+      }
+      if (selLeft != null && selRight != null) {
+        if (selLeft == selRight) {
+          matched.add(selLeft!);
+        } else {
+          wrongLeft = selLeft;
+          wrongRight = selRight;
+        }
+        selLeft = selRight = null;
+      }
+    });
+    widget.onChanged();
+  }
+
+  Widget _tile(bool isLeft, int pair) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = isLeft ? widget.ex.pairs[pair].$1 : widget.ex.pairs[pair].$2;
+    final done = matched.contains(pair);
+    final sel = isLeft ? selLeft == pair : selRight == pair;
+    final wrong = isLeft ? wrongLeft == pair : wrongRight == pair;
+    final color = done
+        ? AppColors.good
+        : wrong
+        ? AppColors.bad
+        : sel
+        ? scheme.secondary
+        : scheme.outlineVariant;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: AnimatedOpacity(
+        duration: const Duration(milliseconds: 250),
+        opacity: done ? 0.45 : 1,
+        child: Material(
+          color: sel ? scheme.secondaryContainer.withValues(alpha: 0.6) : scheme.surfaceContainerLowest,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(color: color, width: sel ? 3 : 2),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => _tap(isLeft, pair),
+            child: SizedBox(
+              height: 64,
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Text(
+                    text,
+                    textAlign: TextAlign.center,
+                    style: isLeft
+                        ? cherokeeStyle(text.runes.length > 3 ? 22 : 32)
+                        : Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Prompt(widget.ex.prompt),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: Column(children: [for (final i in left) _tile(true, i)])),
+            const SizedBox(width: 12),
+            Expanded(child: Column(children: [for (final i in right) _tile(false, i)])),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------- Build a word
+
+class BuildWordView extends StatefulWidget {
+  const BuildWordView({super.key, required this.ex, required this.onChanged});
+  final BuildWord ex;
+  final VoidCallback onChanged;
+  @override
+  State<BuildWordView> createState() => _BuildWordViewState();
+}
+
+class _BuildWordViewState extends ExerciseViewState<BuildWordView> {
+  final List<int> chosen = [];
+
+  @override
+  bool get ready => chosen.isNotEmpty;
+  @override
+  Future<bool> evaluate() async {
+    final got = [for (final i in chosen) widget.ex.tiles[i]];
+    return got.join() == widget.ex.answer.join();
+  }
+
+  @override
+  String? get correction => '${widget.ex.answer.join()} (${widget.ex.roman})';
+
+  Widget _tile(String glyph, VoidCallback? onTap, {bool ghost = false}) {
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: ghost ? scheme.surfaceContainerHigh : scheme.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: scheme.outlineVariant, width: 2),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: locked ? null : onTap,
+        child: SizedBox(
+          width: 64,
+          height: 74,
+          child: ghost
+              ? null
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(glyph, style: cherokeeStyle(32)),
+                    Text(byGlyph[glyph]?.roman ?? '', style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ex = widget.ex;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const _Prompt('Spell this word in syllabary'),
+        Text(
+          '"${ex.english}"',
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(color: scheme.primary, fontWeight: FontWeight.w800),
+        ),
+        Text(ex.roman, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onSurfaceVariant)),
+        const SizedBox(height: 20),
+        Container(
+          constraints: const BoxConstraints(minHeight: 96),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: scheme.outlineVariant, width: 2)),
+          ),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final i in chosen)
+                _tile(ex.tiles[i], () {
+                  setState(() => chosen.remove(i));
+                  widget.onChanged();
+                }),
+            ],
+          ),
+        ),
+        const SizedBox(height: 28),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (var i = 0; i < ex.tiles.length; i++)
+              chosen.contains(i)
+                  ? _tile(ex.tiles[i], null, ghost: true)
+                  : _tile(ex.tiles[i], () {
+                      setState(() => chosen.add(i));
+                      widget.onChanged();
+                    }),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------- Trace
+
+class TraceView extends StatefulWidget {
+  const TraceView({super.key, required this.ex, required this.onChanged});
+  final TraceTask ex;
+  final VoidCallback onChanged;
+  @override
+  State<TraceView> createState() => _TraceViewState();
+}
+
+class _TraceViewState extends ExerciseViewState<TraceView> {
+  final pad = GlobalKey<TracePadState>();
+  TraceResult? result;
+
+  @override
+  bool get ready => pad.currentState?.hasInk ?? false;
+
+  @override
+  Future<bool> evaluate() async {
+    final r = await pad.currentState!.score();
+    setState(() => result = r);
+    if (r.passed && mounted) {
+      ProgressScope.of(context).recordTrace(widget.ex.glyph, earnedXp: 0);
+    }
+    return r.passed;
+  }
+
+  @override
+  String? get note {
+    final r = result;
+    if (r == null) return null;
+    if (r.passed) return '${'★' * r.stars}${'☆' * (3 - r.stars)}  Nice writing!';
+    if (r.coverage < 0.6) return 'Cover more of the gray letter. Make sure to draw every part.';
+    return 'Stay closer to the gray letter.';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Prompt('Trace "${widget.ex.roman}"'),
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 380),
+          child: Center(
+            child: TracePad(
+              key: pad,
+              glyph: widget.ex.glyph,
+              onInk: () {
+                setState(() {});
+                widget.onChanged();
+              },
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextButton.icon(
+              onPressed: locked ? null : () => pad.currentState?.undo(),
+              icon: const Icon(Icons.undo),
+              label: const Text('Undo'),
+            ),
+            const SizedBox(width: 12),
+            TextButton.icon(
+              onPressed: locked ? null : () => pad.currentState?.clear(),
+              icon: const Icon(Icons.delete_outline),
+              label: const Text('Clear'),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Small helper used by screens: a random sample.
+List<T> sample<T>(List<T> list, int n, [Random? rnd]) => (list.toList()..shuffle(rnd)).take(n).toList();

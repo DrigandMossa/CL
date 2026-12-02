@@ -1,0 +1,63 @@
+/// The kinds of steps a lesson is made of.
+library;
+
+sealed class Exercise {
+  const Exercise();
+}
+
+/// A teaching card. No answer needed.
+class InfoCard extends Exercise {
+  const InfoCard({required this.title, this.big, this.subtitle, this.body, this.isNew = false});
+  final String title;
+  final String? big;
+  final String? subtitle;
+  final String? body;
+
+  /// Shows a "New" badge (used to introduce a syllable or word).
+  final bool isNew;
+}
+
+/// Pick one option.
+class Choice extends Exercise {
+  const Choice({
+    required this.prompt,
+    required this.options,
+    required this.correct,
+    this.big,
+    this.bigIsCherokee = true,
+    this.cherokeeOptions = false,
+    this.note,
+  });
+  final String prompt;
+  final String? big;
+  final bool bigIsCherokee;
+  final List<String> options;
+  final int correct;
+  final bool cherokeeOptions;
+
+  /// Shown after answering.
+  final String? note;
+}
+
+/// Tap matching pairs: left is Cherokee, right is the meaning or sound.
+class MatchPairs extends Exercise {
+  const MatchPairs({required this.pairs, this.prompt = 'Tap the matching pairs'});
+  final String prompt;
+  final List<(String, String)> pairs;
+}
+
+/// Spell a word by tapping syllable tiles in order.
+class BuildWord extends Exercise {
+  const BuildWord({required this.english, required this.answer, required this.tiles, required this.roman});
+  final String english;
+  final String roman;
+  final List<String> answer;
+  final List<String> tiles;
+}
+
+/// Trace a syllabary character with a finger or mouse.
+class TraceTask extends Exercise {
+  const TraceTask({required this.glyph, required this.roman});
+  final String glyph;
+  final String roman;
+}

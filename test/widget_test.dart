@@ -1,0 +1,172 @@
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tsalagi_learn/data/course.dart';
+import 'package:tsalagi_learn/data/syllabary.dart';
+import 'package:tsalagi_learn/data/vocab.dart';
+import 'package:tsalagi_learn/main.dart';
+import 'package:tsalagi_learn/models/exercise.dart';
+import 'package:tsalagi_learn/state/progress.dart';
+
+void main() {
+  group('syllabary', () {
+    test('has all 85 characters, U+13A0..U+13F4', () {
+      expect(syllabary.length, 85);
+      expect(syllabary.first.glyph, 'Ꭰ');
+      expect(syllabary.last.glyph, 'Ᏼ');
+      expect(syllabary.last.glyph.runes.first, 0x13F4);
+      expect(byRoman.length, 85, reason: 'romanizations are unique');
+    });
+
+    test('spot-check known characters', () {
+      expect(byGlyph['Ꮝ']!.roman, 's');
+      expect(byGlyph['Ꭷ']!.roman, 'ka');
+      expect(byGlyph['Ꮏ']!.roman, 'hna');
+      expect(byGlyph['Ꮐ']!.roman, 'nah');
+      expect(byGlyph['Ꮳ']!.roman, 'tsa');
+      expect(byGlyph['Ꮹ']!.roman, 'wa');
+      expect(byGlyph['Ꮬ']!.roman, 'dla');
+      expect(byGlyph['Ꮭ']!.roman, 'tla');
+    });
+
+    test('chart rows cover every character exactly once', () {
+      final all = [for (final r in syllabaryRows) ...r.all];
+      expect(all.length, 85);
+      expect(all.toSet().length, 85);
+    });
+
+    test('every syllable has a sound hint', () {
+      for (final s in syllabary) {
+        expect(s.soundHint, isNotEmpty, reason: s.roman);
+      }
+    });
+  });
+
+  group('vocabulary', () {
+    test('every word is written only in syllabary characters', () {
+      for (final w in allWords) {
+        for (final r in w.cherokee.runes) {
+          final ch = String.fromCharCode(r);
+          expect(ch == ' ' || byGlyph.containsKey(ch), isTrue, reason: '${w.english}: $ch');
+        }
+      }
+    });
+
+    test('romanization matches spelling for sample words', () {
+      expect(romanizeSyllables('ᎣᏏᏲ'), 'o-si-yo');
+      expect(romanizeSyllables('ᏩᏙ'), 'wa-do');
+      expect(romanizeSyllables('ᏣᎳᎩ'), 'tsa-la-gi');
+    });
+  });
+
+  group('lessons', () {
+    test('every lesson builds valid exercises', () {
+      for (var seed = 0; seed < 20; seed++) {
+        for (final l in allLessons) {
+          final ex = buildLesson(l, random: Random(seed));
+          expect(ex, isNotEmpty, reason: l.id);
+          for (final e in ex) {
+            if (e is Choice) {
+              expect(e.correct, inInclusiveRange(0, e.options.length - 1), reason: l.id);
+              expect(e.options.toSet().length, e.options.length, reason: '${l.id}: duplicate options');
+              expect(e.options.length, greaterThanOrEqualTo(2));
+            }
+            if (e is MatchPairs) expect(e.pairs.length, greaterThanOrEqualTo(2));
+            if (e is BuildWord) {
+              for (final a in e.answer) {
+                expect(e.tiles, contains(a));
+              }
+            }
+          }
+        }
+      }
+    });
+
+    test('review works with no progress and with full progress', () {
+      expect(buildReview({}), isNotEmpty);
+      expect(buildReview(allLessons.map((l) => l.id).toSet()), isNotEmpty);
+    });
+
+    test('lesson ids are unique', () {
+      expect(allLessons.map((l) => l.id).toSet().length, allLessons.length);
+    });
+  });
+
+  group('progress', () {
+    test('streak grows on consecutive days and resets after a gap', () async {
+      final p = Progress.memory();
+      var day = DateTime(2026, 3, 1, 10);
+      p.now = () => day;
+      await p.finishLesson('a', earnedXp: 10, perfect: true);
+      expect(p.currentStreak, 1);
+      await p.finishLesson('b', earnedXp: 10, perfect: false);
+      expect(p.currentStreak, 1, reason: 'same day');
+      expect(p.todayXp, 20);
+      day = DateTime(2026, 3, 2, 9);
+      expect(p.currentStreak, 1, reason: 'still alive the next day');
+      await p.recordTrace('Ꭰ');
+      expect(p.currentStreak, 2);
+      day = DateTime(2026, 3, 5);
+      expect(p.currentStreak, 0);
+      await p.finishLesson(null, earnedXp: 8, perfect: true);
+      expect(p.currentStreak, 1);
+      expect(p.bestStreak, 2);
+      expect(p.xp, 10 + 10 + 2 + 8);
+      expect(p.perfectLessons, 2);
+    });
+
+    test('lessons unlock in order', () async {
+      final p = Progress.memory();
+      expect(p.isUnlocked(allLessons[0]), isTrue);
+      expect(p.isUnlocked(allLessons[1]), isFalse);
+      await p.finishLesson(allLessons[0].id, earnedXp: 10, perfect: true);
+      expect(p.isUnlocked(allLessons[1]), isTrue);
+      expect(p.nextLesson, allLessons[1]);
+    });
+  });
+
+  testWidgets('app opens, a lesson can be played through', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final progress = Progress.memory();
+    await tester.pumpWidget(TsalagiApp(progress: progress));
+    expect(find.text('The Syllabary I'), findsOneWidget);
+
+    await tester.tap(find.text('How the syllabary works'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('START  +10 XP'));
+    await tester.pumpAndSettle();
+
+    // Play through the grammar lesson, always picking the right answer.
+    final steps = buildLesson(allLessons.first);
+    for (final step in steps) {
+      if (step is Choice) {
+        await tester.tap(find.text(step.options[step.correct]).last);
+        await tester.pump();
+        await tester.tap(find.text('CHECK'));
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.text('CONTINUE'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Perfect lesson!'), findsOneWidget);
+    expect(progress.completed, contains(allLessons.first.id));
+    expect(progress.xp, 15);
+    await tester.tap(find.text('CONTINUE'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vowels  Ꭰ Ꭱ Ꭲ'), findsOneWidget);
+  });
+
+  testWidgets('syllabary tab shows the full chart', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(TsalagiApp(progress: Progress.memory()));
+    await tester.tap(find.text('Syllabary'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ꭰ'), findsWidgets);
+    expect(find.text('The Syllabary'), findsOneWidget);
+  });
+}
