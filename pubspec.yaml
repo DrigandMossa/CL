@@ -64,6 +64,7 @@ flutter:
 
   assets:
     - assets/audio/
+    - assets/speech/
 
   fonts:
     - family: NotoSansCherokee

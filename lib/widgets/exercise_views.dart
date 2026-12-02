@@ -7,7 +7,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../data/syllabary.dart';
+import '../data/vocab.dart';
 import '../models/exercise.dart';
+import '../speech/recognizer.dart';
 import '../state/progress.dart';
 import '../theme.dart';
 import 'speaker.dart';
@@ -604,11 +606,42 @@ class _SpeakViewState extends ExerciseViewState<SpeakView> {
   String? mine;
   bool skipped = false;
   String? problem;
+  bool checkingSpeech = false;
+  SpeechCheck? heard;
 
   @override
   void initState() {
     super.initState();
     Sound.autoPlay(widget.ex.text);
+  }
+
+  /// Other Cherokee texts the recording is compared against.
+  List<String> get _others {
+    final t = widget.ex.text;
+    if (t.runes.length == 1) return [for (final s in syllabary) s.glyph];
+    return [for (final w in allWords) w.cherokee];
+  }
+
+  Future<void> _score(String path) async {
+    setState(() {
+      checkingSpeech = true;
+      heard = null;
+    });
+    SpeechCheck? r;
+    try {
+      // Thresholds tuned on test voices: about 3 in 4 correct words pass and 1 in 10 wrong ones do.
+      // Single syllables are harder to tell apart, so they get more room.
+      final single = widget.ex.text.runes.length == 1;
+      r = await CherokeeSpeech.check(path, widget.ex.text, _others, passRank: single ? 12 : 8);
+    } catch (_) {
+      r = null; // Recognizer unavailable: fall back to listening and comparing.
+    }
+    if (!mounted) return;
+    setState(() {
+      checkingSpeech = false;
+      heard = r;
+    });
+    widget.onChanged();
   }
 
   @override
@@ -618,15 +651,22 @@ class _SpeakViewState extends ExerciseViewState<SpeakView> {
   }
 
   @override
-  bool get ready => mine != null || skipped;
+  bool get ready => (mine != null && !checkingSpeech) || skipped;
 
   @override
-  Future<bool> evaluate() async => true;
+  Future<bool> evaluate() async => skipped || (heard?.passed ?? true);
 
   @override
-  String? get note => skipped
-      ? 'Skipped. You can turn speaking exercises off in Lesson settings.'
-      : 'Compare your recording with the voice. Say it again until it feels natural.';
+  String? get note {
+    if (skipped) return 'Skipped. You can turn speaking exercises off in Lesson settings.';
+    final h = heard;
+    if (h == null) return 'Compare your recording with the voice. Say it again until it feels natural.';
+    if (h.tooQuiet) return "I couldn't hear you. Hold the device closer and speak up, or tap CAN'T SPEAK NOW.";
+    final what = h.heard.isEmpty ? '' : ' I heard something like "${h.heard}".';
+    return h.passed
+        ? 'That sounded like "${widget.ex.roman}".$what'
+        : 'That sounded closer to another word.$what Listen to the voice and try again.';
+  }
 
   Future<void> _toggle() async {
     if (locked) return;
@@ -639,7 +679,10 @@ class _SpeakViewState extends ExerciseViewState<SpeakView> {
           mine = path;
         });
         widget.onChanged();
-        if (path != null) Sound.playFile(path);
+        if (path != null) {
+          Sound.playFile(path);
+          _score(path);
+        }
         return;
       }
       if (!await rec.hasPermission()) {
@@ -648,10 +691,11 @@ class _SpeakViewState extends ExerciseViewState<SpeakView> {
       }
       final dir = await getTemporaryDirectory();
       final path = '${dir.path}${Platform.pathSeparator}tsalagi_say.wav';
-      await rec.start(const RecordConfig(encoder: AudioEncoder.wav, numChannels: 1), path: path);
+      await rec.start(const RecordConfig(encoder: AudioEncoder.wav, numChannels: 1, sampleRate: 16000), path: path);
       setState(() {
         recording = true;
         problem = null;
+        heard = null;
       });
     } catch (e) {
       setState(() {
@@ -705,7 +749,9 @@ class _SpeakViewState extends ExerciseViewState<SpeakView> {
         Text(
           recording
               ? 'Recording… tap to stop'
-              : (mine == null ? 'Tap the microphone and say it' : 'Nice! Tap again to re-record'),
+              : checkingSpeech
+              ? 'Checking your pronunciation…'
+              : (mine == null ? 'Tap the microphone and say it' : 'Tap again to re-record'),
           textAlign: TextAlign.center,
           style: TextStyle(color: recording ? AppColors.bad : scheme.onSurfaceVariant, fontWeight: FontWeight.w600),
         ),

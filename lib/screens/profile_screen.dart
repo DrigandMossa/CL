@@ -148,6 +148,9 @@ class ProfileScreen extends StatelessWidget {
                   'Portuguese voice (Piper "edresson", CC BY 4.0) read each syllable\'s sounds. It is NOT a '
                   'fluent speaker: tone, vowel length and the nasal "v" are not right. Recordings by a fluent '
                   'speaker will replace it.\n\n'
+                  'Speaking exercises are checked on your device by a multilingual phone recognizer '
+                  '(Allosaurus, GPL-3.0) limited to Cherokee sounds. It has not been tested with fluent '
+                  'speakers yet, so treat its verdict as a guide.\n\n'
                   'Cherokee text uses the Noto Sans Cherokee font (SIL Open Font License).',
                   style: TextStyle(height: 1.45),
                 ),

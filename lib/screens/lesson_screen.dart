@@ -50,7 +50,8 @@ class _LessonScreenState extends State<LessonScreen> {
     final ok = await view.evaluate();
     if (!mounted) return;
     view.locked = true;
-    final isTrace = current is TraceTask;
+    // Writing and speaking get another go on the same item instead of costing a heart.
+    final isTrace = current is TraceTask || current is SpeakTask;
     setState(() {
       checking = false;
       checked++;
