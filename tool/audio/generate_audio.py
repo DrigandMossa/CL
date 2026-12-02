@@ -51,11 +51,13 @@ GLYPH_ROMAN = {chr(0x13A0 + i): r for i, r in enumerate(ROMAN)}
 # Consonant onsets as IPA symbols the voice knows.
 CONS = {
     '': [], 'g': ['ɡ'], 'k': ['k'], 'h': ['h'], 'hn': ['h', 'n'], 'l': ['l'], 'm': ['m'],
-    'n': ['n'], 'qu': ['k', 'w'], 's': ['s'], 'd': ['d'], 't': ['t'], 'dl': ['d', 'ɬ'],
-    'tl': ['t', 'ɬ'], 'ts': ['d', 'ʒ'], 'w': ['w'], 'y': ['j'],
+    'n': ['n'], 'qu': ['k', 'w'], 's': ['s'], 'd': ['d'], 't': ['t'], 'dl': ['d', 'l'],
+    'tl': ['ɬ'], 'ts': ['d', 'ʒ'], 'w': ['w'], 'y': ['j'],
 }
-# v is a nasal "uh"; the voice has no nasal vowels, so "uh" + a light ng.
-VOWELS = {'a': ['a'], 'e': ['e'], 'i': ['i'], 'o': ['o'], 'u': ['u'], 'v': ['ʌ', 'ŋ']}
+# Settings chosen by tool/audio/tune_voice.py, which compares the voice with real Cherokee
+# recordings: long vowels, v as a plain "uh" (adding ng sounded less like the speakers), tl as ɬ.
+VOWELS = {'a': ['a', 'ː'], 'e': ['e', 'ː'], 'i': ['i', 'ː'], 'o': ['o', 'ː'], 'u': ['u', 'ː'], 'v': ['ʌ', 'ː']}
+WORD_SPEED, SYLLABLE_SPEED = 1.8, 2.0  # Piper length_scale; real speakers are slow and clear
 
 
 def syllable_ipa(roman):
@@ -116,11 +118,21 @@ def main():
         if real.exists():
             manifest[text] = {'file': f'audio/real/{name}.mp3', 'real': True}
             continue
+        parts = [REAL / f"{key(w)}.mp3" for w in text.split()]
+        if len(parts) > 1 and all(p.exists() for p in parts):
+            # Every word has a real recording: join them with short pauses.
+            inputs = [x for p in parts for x in ('-i', str(p))]
+            chain = ''.join(f'[{i}:a]apad=pad_dur=0.25[a{i}];' for i in range(len(parts)))
+            chain += ''.join(f'[a{i}]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1[out]'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs, '-filter_complex', chain, '-map', '[out]',
+                            '-ac', '1', '-ar', '22050', '-b:a', '64k', str(real)], check=True)
+            manifest[text] = {'file': f'audio/real/{name}.mp3', 'real': True}
+            continue
         ph = text_ipa(text)
         ids = voice.phonemes_to_ids(ph)
         # Slightly slower than normal speech for learners.
         from piper.config import SynthesisConfig
-        cfg = SynthesisConfig(length_scale=1.25 if len(text) > 1 else 1.4)
+        cfg = SynthesisConfig(length_scale=WORD_SPEED if len(text) > 1 else SYLLABLE_SPEED)
         audio = voice.phoneme_ids_to_audio(ids, cfg)
         buf = io.BytesIO()
         with wave.open(buf, 'wb') as wf:

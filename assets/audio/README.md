@@ -1,9 +1,14 @@
 # Pronunciation audio
 
-These clips are an **approximate computer voice**, not recordings of a Cherokee speaker.
-They were made by `tool/audio/generate_audio.py`, which turns each syllabary character into
-sounds and has the open-source Piper voice "pt-br-edresson-low" speak them.
-That voice was trained on the TTS-Portuguese Corpus (CC BY 4.0, https://github.com/Edresson/TTS-Portuguese-Corpus).
+`real/` holds recordings of fluent Cherokee speakers, copied by `tool/audio/import_real_audio.py`
+from the CherokeeLanguage audio collection (https://github.com/CherokeeLanguage/cherokee-audio-data).
+`real/SOURCES.md` lists the speaker, source and license of each clip (mostly CC BY-NC 4.0: free,
+non-commercial use with credit).
 
-Tone, vowel length and the nasal vowel "v" are not right. To replace a clip with a real
-recording, put an MP3 with the same file name in `real/` and rerun the script.
+The other clips are a computer voice made by `tool/audio/generate_audio.py` with the open-source
+Piper voice "en-us-lessac-low" (trained on the Blizzard 2013 Lessac data, which is licensed for non-commercial use). Its settings were picked
+by `tool/audio/tune_voice.py`, which compares the voice with the real recordings. Tone is not right
+in these clips.
+
+To replace a computer-voice clip with a real recording, put an MP3 with the same file name in
+`real/` and rerun `generate_audio.py`.

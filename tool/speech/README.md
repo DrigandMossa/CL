@@ -21,8 +21,7 @@ The weights are stored as int8 (11 MB).
 
 ## Limits
 
-- No recorded Cherokee speech was available while building this, so it was tuned and tested
-  on synthetic voices only. Results with real speakers will differ.
+- It is tested on real fluent speakers, but not yet on learners, who will make different mistakes.
 - g/k and d/t are grouped loosely on purpose, and tone and vowel length are not checked.
 - To improve it properly, record fluent speakers saying the course words (even 20 to 30
   minutes helps) and fine-tune the recogniser on them.
@@ -32,6 +31,16 @@ The weights are stored as int8 (11 MB).
 Allosaurus and its pretrained models are released under GPL-3.0. Shipping this model
 inside the app means the app should also be distributed under GPL-3.0-compatible terms.
 If that is a problem, remove `assets/speech/` and the checker falls back to self-checking.
+
+## Test results on real Cherokee speech
+
+Recordings of fluent speakers from the CherokeeLanguage audio collection (Cherokee Nation word
+list, "We Are Learning Cherokee", "See Say Write"):
+
+| Task | Correct item ranked first | Correct accepted (pass rule) |
+| --- | --- | --- |
+| Words (123 clips, about 70 candidates, pass = top 8) | 76% | 97% |
+| Single syllables (143 clips, 85 candidates, pass = top 12) | 11% | 61% |
 
 ## Test results (synthetic voices, 6 voices x 2 speeds)
 
