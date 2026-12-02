@@ -5,14 +5,21 @@ import '../state/progress.dart';
 import '../theme.dart';
 import 'trace_screen.dart';
 
-class SyllabaryScreen extends StatelessWidget {
+class SyllabaryScreen extends StatefulWidget {
   const SyllabaryScreen({super.key});
+
+  @override
+  State<SyllabaryScreen> createState() => _SyllabaryScreenState();
+}
+
+class _SyllabaryScreenState extends State<SyllabaryScreen> {
+  LetterGroup group = LetterGroup.all;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final traced = ProgressScope.of(context).traced;
-    Widget cell(String roman) {
+    Widget cell(String roman, {bool showLookalike = false}) {
       if (roman.isEmpty) return const SizedBox();
       final s = byRoman[roman]!;
       return Padding(
@@ -31,11 +38,19 @@ class SyllabaryScreen extends StatelessWidget {
             onTap: () => showSyllableSheet(context, s),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Column(
-                children: [
-                  Text(s.glyph, style: cherokeeStyle(30)),
-                  Text(s.roman, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
-                ],
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  children: [
+                    Text(s.glyph, style: cherokeeStyle(30)),
+                    Text(s.roman, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+                    if (showLookalike)
+                      Text(
+                        'looks like ${s.lookalike}',
+                        style: TextStyle(fontSize: 10, color: scheme.onSurfaceVariant, fontStyle: FontStyle.italic),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -54,43 +69,66 @@ class SyllabaryScreen extends StatelessWidget {
           ),
         ),
         Padding(
+          padding: const EdgeInsets.fromLTRB(4, 4, 4, 10),
+          child: LetterGroupPicker(value: group, onChanged: (g) => setState(() => group = g)),
+        ),
+        Padding(
           padding: const EdgeInsets.fromLTRB(8, 0, 8, 12),
           child: Text(
-            '85 symbols, one for each syllable. Tap any symbol to see how it sounds and to practice writing it.',
+            '${group.description} Tap any symbol to see how it sounds and to practice writing it.',
             style: TextStyle(color: scheme.onSurfaceVariant),
           ),
         ),
-        Row(
-          children: [
-            const SizedBox(width: 64),
-            for (final v in ['a', 'e', 'i', 'o', 'u', 'v'])
-              Expanded(
-                child: Text(
-                  v,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontWeight: FontWeight.w800, color: scheme.primary, fontSize: 16),
-                ),
-              ),
-          ],
-        ),
-        for (final row in syllabaryRows) ...[
+        if (group != LetterGroup.all) ...[
+          GridView(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 5,
+              mainAxisExtent: group == LetterGroup.lookalike ? 100 : 84,
+            ),
+            children: [for (final s in group.letters) cell(s.roman, showLookalike: group == LetterGroup.lookalike)],
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: () =>
+                Navigator.of(context).push(MaterialPageRoute(builder: (_) => TraceScreen(only: group.letters))),
+            icon: const Icon(Icons.draw_outlined),
+            label: Text('PRACTICE WRITING THESE ${group.letters.length}'),
+          ),
+        ] else ...[
           Row(
             children: [
-              SizedBox(
-                width: 64,
-                child: Text(row.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-              ),
-              for (final r in row.cells) Expanded(child: cell(r)),
+              const SizedBox(width: 64),
+              for (final v in ['a', 'e', 'i', 'o', 'u', 'v'])
+                Expanded(
+                  child: Text(
+                    v,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontWeight: FontWeight.w800, color: scheme.primary, fontSize: 16),
+                  ),
+                ),
             ],
           ),
-          if (row.extras.isNotEmpty)
+          for (final row in syllabaryRows) ...[
             Row(
               children: [
-                const SizedBox(width: 64),
-                for (final r in row.extras) Expanded(child: cell(r)),
-                for (var i = row.extras.length; i < 6; i++) const Expanded(child: SizedBox()),
+                SizedBox(
+                  width: 64,
+                  child: Text(row.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                ),
+                for (final r in row.cells) Expanded(child: cell(r)),
               ],
             ),
+            if (row.extras.isNotEmpty)
+              Row(
+                children: [
+                  const SizedBox(width: 64),
+                  for (final r in row.extras) Expanded(child: cell(r)),
+                  for (var i = row.extras.length; i < 6; i++) const Expanded(child: SizedBox()),
+                ],
+              ),
+          ],
         ],
         const SizedBox(height: 16),
         Card(
@@ -142,6 +180,21 @@ void showSyllableSheet(BuildContext context, Syllable s) {
                 textAlign: TextAlign.center,
                 style: Theme.of(ctx).textTheme.bodyLarge,
               ),
+              if (s.looksEnglish) ...[
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: AppColors.gold.withValues(alpha: 0.18),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    'Careful: this looks like the English "${s.lookalike}", but it says "${s.roman}".',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
               const SizedBox(height: 6),
               Text(
                 'U+${s.glyph.runes.first.toRadixString(16).toUpperCase()}',
@@ -163,4 +216,27 @@ void showSyllableSheet(BuildContext context, Syllable s) {
       );
     },
   );
+}
+
+/// Chips to switch between all letters, English look-alikes, and uniquely Cherokee letters.
+class LetterGroupPicker extends StatelessWidget {
+  const LetterGroupPicker({super.key, required this.value, required this.onChanged});
+  final LetterGroup value;
+  final ValueChanged<LetterGroup> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      children: [
+        for (final g in LetterGroup.values)
+          ChoiceChip(
+            label: Text('${g.label} (${g.letters.length})'),
+            selected: value == g,
+            onSelected: (_) => onChanged(g),
+          ),
+      ],
+    );
+  }
 }

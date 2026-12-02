@@ -22,9 +22,20 @@ class TraceScreen extends StatefulWidget {
 }
 
 class _TraceScreenState extends State<TraceScreen> {
-  late final List<Syllable> list = widget.only ?? syllabary;
+  late List<Syllable> list = widget.only ?? syllabary;
+  late LetterGroup? group = widget.only == null ? LetterGroup.all : null;
   late int i = widget.start == null ? 0 : list.indexOf(widget.start!).clamp(0, list.length - 1);
   late bool memory = widget.fromMemory;
+  bool arrows = true;
+
+  void _setGroup(LetterGroup? g) => setState(() {
+    group = g;
+    list = g?.letters ?? widget.only ?? syllabary;
+    i = 0;
+    pad = GlobalKey();
+    result = null;
+    peek = false;
+  });
   var pad = GlobalKey<TracePadState>();
   TraceResult? result;
   bool peek = false;
@@ -77,6 +88,25 @@ class _TraceScreenState extends State<TraceScreen> {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    if (widget.only != null)
+                      ChoiceChip(
+                        label: Text('My letters (${widget.only!.length})'),
+                        selected: group == null,
+                        onSelected: (_) => _setGroup(null),
+                      ),
+                    for (final g in LetterGroup.values)
+                      ChoiceChip(
+                        label: Text('${g.label} (${g.letters.length})'),
+                        selected: group == g,
+                        onSelected: (_) => _setGroup(g),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
                 Row(
                   children: [
                     IconButton.filledTonal(onPressed: () => _go(-1), icon: const Icon(Icons.chevron_left)),
@@ -94,8 +124,14 @@ class _TraceScreenState extends State<TraceScreen> {
                             '"${s.roman}"',
                             style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
                           ),
+                          if (s.looksEnglish)
+                            Text(
+                              'Looks like "${s.lookalike}" but says "${s.roman}"',
+                              style: const TextStyle(color: AppColors.clay, fontSize: 12, fontWeight: FontWeight.w700),
+                            ),
                           Text(
-                            count == 0 ? 'Not practiced yet' : 'Written $count time${count == 1 ? '' : 's'}',
+                            '${i + 1} of ${list.length}  ·  '
+                            '${count == 0 ? 'not practiced yet' : 'written $count time${count == 1 ? '' : 's'}'}',
                             style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
                           ),
                         ],
@@ -109,12 +145,26 @@ class _TraceScreenState extends State<TraceScreen> {
                   key: pad,
                   glyph: s.glyph,
                   showGuide: !memory || peek,
+                  showArrows: arrows,
                   onInk: () => setState(() => result = null),
                 ),
                 const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
                   children: [
+                    TextButton.icon(
+                      onPressed: () {
+                        if (memory) setState(() => peek = true);
+                        pad.currentState?.playDemo();
+                      },
+                      icon: const Icon(Icons.play_circle_outline),
+                      label: const Text('Show me'),
+                    ),
+                    TextButton.icon(
+                      onPressed: () => setState(() => arrows = !arrows),
+                      icon: Icon(arrows ? Icons.near_me : Icons.near_me_disabled_outlined),
+                      label: Text(arrows ? 'Hide arrows' : 'Arrows'),
+                    ),
                     TextButton.icon(
                       onPressed: () => pad.currentState?.undo(),
                       icon: const Icon(Icons.undo),
@@ -157,8 +207,9 @@ class _TraceScreenState extends State<TraceScreen> {
                   FilledButton(onPressed: _check, child: const Text('CHECK')),
                 const SizedBox(height: 16),
                 Text(
-                  'Tip: there is no single official stroke order for the syllabary. Write top to bottom and '
-                  'left to right, the way you would print English letters.',
+                  'Follow the numbered arrows: start at dot 1 and go the way the arrows point. '
+                  'There is no single official stroke order for the syllabary; these follow the usual '
+                  'habit of writing top to bottom and left to right.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13),
                 ),

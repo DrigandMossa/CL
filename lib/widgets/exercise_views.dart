@@ -481,6 +481,13 @@ class _TraceViewState extends ExerciseViewState<TraceView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Prompt('Trace "${widget.ex.roman}"'),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(
+            'Start at dot 1 and follow the arrows.',
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
+        ),
         ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 380),
           child: Center(
@@ -498,6 +505,11 @@ class _TraceViewState extends ExerciseViewState<TraceView> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            TextButton.icon(
+              onPressed: locked ? null : () => pad.currentState?.playDemo(),
+              icon: const Icon(Icons.play_circle_outline),
+              label: const Text('Show me'),
+            ),
             TextButton.icon(
               onPressed: locked ? null : () => pad.currentState?.undo(),
               icon: const Icon(Icons.undo),

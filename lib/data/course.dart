@@ -153,7 +153,17 @@ List<Exercise> _syllableLesson(List<Syllable> fresh, List<Syllable> learned, Ran
   final out = <Exercise>[];
   for (var i = 0; i < fresh.length; i++) {
     final s = fresh[i];
-    out.add(InfoCard(title: 'New symbol', big: s.glyph, subtitle: s.roman, body: s.soundHint, isNew: true));
+    out.add(
+      InfoCard(
+        title: 'New symbol',
+        big: s.glyph,
+        subtitle: s.roman,
+        body: s.looksEnglish
+            ? '${s.soundHint}\n\nCareful: it looks like the English "${s.lookalike}", but it says "${s.roman}".'
+            : s.soundHint,
+        isNew: true,
+      ),
+    );
     if (i < 2) out.add(TraceTask(glyph: s.glyph, roman: s.roman));
     if (i >= 1) {
       out.add(rnd.nextBool() ? glyphToSound(fresh[i - 1], pool, rnd) : soundToGlyph(fresh[i - 1], pool, rnd));

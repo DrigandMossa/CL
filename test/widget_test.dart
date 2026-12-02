@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tsalagi_learn/data/course.dart';
+import 'package:tsalagi_learn/data/strokes.dart';
 import 'package:tsalagi_learn/data/syllabary.dart';
 import 'package:tsalagi_learn/data/vocab.dart';
 import 'package:tsalagi_learn/main.dart';
@@ -39,6 +40,35 @@ void main() {
     test('every syllable has a sound hint', () {
       for (final s in syllabary) {
         expect(s.soundHint, isNotEmpty, reason: s.roman);
+      }
+    });
+  });
+
+  group('writing guides', () {
+    test('every character has stroke arrows', () {
+      for (final s in syllabary) {
+        final strokes = strokeGuides[s.glyph];
+        expect(strokes, isNotNull, reason: s.roman);
+        expect(strokes, isNotEmpty, reason: s.roman);
+        for (final st in strokes!) {
+          expect(st.length.isEven && st.length >= 4, isTrue, reason: s.roman);
+          for (final v in st) {
+            expect(v, inInclusiveRange(-0.1, 1.1), reason: s.roman);
+          }
+        }
+      }
+      expect(strokeGuides.length, 85);
+    });
+
+    test('look-alike and uniquely Cherokee groups split the syllabary', () {
+      final look = LetterGroup.lookalike.letters;
+      final unique = LetterGroup.unique.letters;
+      expect(look.length + unique.length, 85);
+      expect(look.toSet().intersection(unique.toSet()), isEmpty);
+      expect(byGlyph['Ꭰ']!.lookalike, 'D');
+      expect(byGlyph['Ꭰ']!.roman, 'a');
+      for (final g in lookalikes.keys) {
+        expect(byGlyph.containsKey(g), isTrue, reason: g);
       }
     });
   });
@@ -168,5 +198,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Ꭰ'), findsWidgets);
     expect(find.text('The Syllabary'), findsOneWidget);
+    await tester.tap(find.text('Look like English (30)'));
+    await tester.pumpAndSettle();
+    expect(find.text('looks like D'), findsOneWidget);
+    await tester.tap(find.text('Uniquely Cherokee (55)'));
+    await tester.pumpAndSettle();
+    expect(find.text('looks like D'), findsNothing);
   });
 }

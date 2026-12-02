@@ -19,6 +19,11 @@ class Syllable {
     return 'aeiouv'.contains(last) ? last : '';
   }
 
+  /// The English letter (or digit) this character resembles, if any.
+  String? get lookalike => lookalikes[glyph];
+
+  bool get looksEnglish => lookalikes.containsKey(glyph);
+
   /// A short English-speaker friendly hint for how this syllable sounds.
   String get soundHint {
     final special = specialHints[roman];
@@ -72,6 +77,39 @@ const consonantHints = <String, String>{
   'w': '"w" as in "water"',
   'y': '"y" as in "yes"',
 };
+
+/// Characters that look like English letters or digits. They do NOT sound
+/// like the English letter: Ꭰ looks like D but says "a".
+const lookalikes = <String, String>{
+  'Ꭰ': 'D', 'Ꭱ': 'R', 'Ꭲ': 'T', 'Ꭵ': 'i', 'Ꭹ': 'y', 'Ꭺ': 'A', 'Ꭻ': 'J', 'Ꭼ': 'E', //
+  'Ꮃ': 'W', 'Ꮇ': 'M', 'Ꮋ': 'H', 'Ꮍ': 'y', 'Ꮐ': 'G', 'Ꮒ': 'h', 'Ꮓ': 'Z', 'Ꮖ': 'I',
+  'Ꮞ': '4', 'Ꮟ': 'b', 'Ꮢ': 'R', 'Ꮤ': 'W', 'Ꮩ': 'V', 'Ꮪ': 'S', 'Ꮮ': 'L', 'Ꮯ': 'C',
+  'Ꮲ': 'P', 'Ꮶ': 'K', 'Ꮷ': 'd', 'Ꮽ': '9', 'Ꮾ': '6', 'Ᏼ': 'B',
+};
+
+/// Ways to group the syllabary for browsing and practice.
+enum LetterGroup {
+  all('All'),
+  lookalike('Look like English'),
+  unique('Uniquely Cherokee');
+
+  const LetterGroup(this.label);
+  final String label;
+
+  List<Syllable> get letters => switch (this) {
+    LetterGroup.all => syllabary,
+    LetterGroup.lookalike => syllabary.where((s) => s.looksEnglish).toList(),
+    LetterGroup.unique => syllabary.where((s) => !s.looksEnglish).toList(),
+  };
+
+  String get description => switch (this) {
+    LetterGroup.all => 'The full syllabary, one symbol for each syllable.',
+    LetterGroup.lookalike =>
+      'These look like English letters but sound completely different. '
+          'Ꭰ looks like D but says "a". Learn them as new symbols!',
+    LetterGroup.unique => 'Shapes found only in the Cherokee syllabary.',
+  };
+}
 
 /// Romanizations in Unicode order, U+13A0 .. U+13F4.
 const _romanInUnicodeOrder = <String>[

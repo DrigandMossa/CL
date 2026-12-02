@@ -73,7 +73,7 @@ class PracticeScreen extends StatelessWidget {
         ),
         card(
           'Trace the letters',
-          'Write over each symbol with your finger or mouse. +2 XP per letter',
+          'Follow the numbered arrows over each symbol. Pick all letters, English look-alikes, or uniquely Cherokee ones. +2 XP per letter',
           Icons.draw_outlined,
           AppColors.clay,
           () {
