@@ -9,6 +9,7 @@ A gamified Cherokee language learning app for **Android** and **Windows**, built
 - **Look-alike letters:** browse and practice the 30 characters that look like English letters (Ꭰ looks like D but says "a") separately from the 55 uniquely Cherokee ones.
 - **Vocabulary:** greetings, numbers 1–10, people and family, animals, colors, nature and food (about 60 words).
 - **Grammar:** how the syllabary works, pronoun prefixes on verbs (tsi-/ha-/ga-), possession (agi-/tsa-/u-), plurals with ani-, and question endings.
+- **Sound:** a speaker button on every letter, word and phrase, plus "What do you hear?" listening questions. The audio is an approximate computer voice for now (see below).
 - **Lessons:** multiple choice, match the pairs, spell-the-word with syllable tiles, and tracing. Wrong answers come back at the end of the lesson.
 - **Motivation:** XP, a daily goal, day streaks, hearts per lesson, perfect-lesson count, and a 7-day XP chart. Progress is saved on the device.
 
@@ -55,7 +56,7 @@ To add a lesson, add words to `vocab.dart` (or a grammar function to `grammar.da
 The course content was written from common Cherokee teaching materials and **has not been reviewed by a first-language speaker**. Before sharing widely:
 
 1. Have a fluent speaker or a Cherokee Nation / EBCI / UKB language program check every word, spelling and grammar note. Dialects differ (e.g. Oklahoma vs. North Carolina), and tone and vowel length are not written in the syllabary.
-2. **Record audio.** The app has no sound yet. Recordings of each syllable and word by a fluent speaker would make the biggest difference; the pronunciation hints are only an approximation.
+2. **Record audio.** No openly licensed set of Cherokee recordings could be found, so the app's sound is a computer voice made by `tool/audio/generate_audio.py` (an open-source Portuguese Piper voice reading each syllable's sounds). It gets the consonants and vowels roughly right, but not tone, vowel length or the nasal "v". Recordings by a fluent speaker would make the biggest difference: drop MP3s into `assets/audio/real/` with the same file names and rerun the script (see `assets/audio/README.md`).
 3. Stroke order: there is no single official stroke order for the syllabary. The arrows in `lib/data/strokes.dart` were drawn by hand following common printing habits (top to bottom, left to right, downstrokes first) and should be checked by a teacher. Tracing is scored on shape, not order.
 
 ## Credits

@@ -174,8 +174,36 @@ List<Exercise> _syllableLesson(List<Syllable> fresh, List<Syllable> learned, Ran
   for (final s in shuffled.take(4)) {
     out.add(rnd.nextBool() ? glyphToSound(s, pool, rnd) : soundToGlyph(s, pool, rnd));
   }
+  for (final s in (fresh.toList()..shuffle(rnd)).take(2)) {
+    out.add(listenToGlyph(s, pool, rnd));
+  }
   out.add(TraceTask(glyph: shuffled.last.glyph, roman: shuffled.last.roman));
   return out;
+}
+
+/// "Which symbol do you hear?"
+Choice listenToGlyph(Syllable s, List<Syllable> pool, Random rnd) {
+  final opts = _pick(pool, 4, rnd, include: s);
+  return Choice(
+    prompt: 'Which symbol do you hear?',
+    listen: s.glyph,
+    options: [for (final o in opts) o.glyph],
+    correct: opts.indexOf(s),
+    cherokeeOptions: true,
+    note: '${s.glyph} says "${s.roman}".',
+  );
+}
+
+/// "What does the word you hear mean?"
+Choice listenToMeaning(Word w, List<Word> pool, Random rnd) {
+  final opts = _pick(pool, min(4, pool.length), rnd, include: w);
+  return Choice(
+    prompt: 'What do you hear?',
+    listen: w.cherokee,
+    options: [for (final o in opts) o.english],
+    correct: opts.indexOf(w),
+    note: '${w.cherokee} (${w.roman}) means "${w.english}".',
+  );
 }
 
 Choice wordToMeaning(Word w, List<Word> pool, Random rnd) {
@@ -234,6 +262,9 @@ List<Exercise> _vocabLesson(List<Word> words, Random rnd) {
   for (final w in shuffled.where((w) => !w.isPhrase).take(2)) {
     out.add(buildWord(w, rnd));
   }
+  for (final w in shuffled.take(2)) {
+    out.add(listenToMeaning(w, pool, rnd));
+  }
   out.add(meaningToWord(shuffled.last, pool, rnd));
   return out;
 }
@@ -252,7 +283,11 @@ List<Exercise> buildReview(Set<String> completedIds, {Random? random}) {
   final out = <Exercise>[];
   final s = syl.toList()..shuffle(rnd);
   for (final x in s.take(5)) {
-    out.add(rnd.nextBool() ? glyphToSound(x, syl, rnd) : soundToGlyph(x, syl, rnd));
+    out.add(switch (rnd.nextInt(3)) {
+      0 => glyphToSound(x, syl, rnd),
+      1 => soundToGlyph(x, syl, rnd),
+      _ => listenToGlyph(x, syl, rnd),
+    });
   }
   if (words.length >= 4) {
     final w = words.toList()..shuffle(rnd);

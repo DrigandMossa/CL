@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/syllabary.dart';
 import '../state/progress.dart';
 import '../theme.dart';
+import '../widgets/speaker.dart';
 import '../widgets/trace_pad.dart';
 
 /// Free writing practice across the whole syllabary.
@@ -120,9 +121,15 @@ class _TraceScreenState extends State<TraceScreen> {
                               '?',
                               style: TextStyle(fontSize: 40, color: scheme.primary, fontWeight: FontWeight.w800),
                             ),
-                          Text(
-                            '"${s.roman}"',
-                            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                '"${s.roman}"',
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
+                              ),
+                              SpeakButton(s.glyph, size: 24),
+                            ],
                           ),
                           if (s.looksEnglish)
                             Text(

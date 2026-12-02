@@ -27,8 +27,12 @@ class Choice extends Exercise {
     this.bigIsCherokee = true,
     this.cherokeeOptions = false,
     this.note,
+    this.listen,
   });
   final String prompt;
+
+  /// Cherokee text to play aloud as the question ("What do you hear?").
+  final String? listen;
   final String? big;
   final bool bigIsCherokee;
   final List<String> options;

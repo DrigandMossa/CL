@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -9,8 +10,12 @@ import 'package:tsalagi_learn/data/vocab.dart';
 import 'package:tsalagi_learn/main.dart';
 import 'package:tsalagi_learn/models/exercise.dart';
 import 'package:tsalagi_learn/state/progress.dart';
+import 'package:tsalagi_learn/widgets/speaker.dart';
+import 'package:tsalagi_learn/data/audio_manifest.dart';
 
 void main() {
+  Sound.enabled = false;
+
   group('syllabary', () {
     test('has all 85 characters, U+13A0..U+13F4', () {
       expect(syllabary.length, 85);
@@ -69,6 +74,23 @@ void main() {
       expect(byGlyph['Ꭰ']!.roman, 'a');
       for (final g in lookalikes.keys) {
         expect(byGlyph.containsKey(g), isTrue, reason: g);
+      }
+    });
+  });
+
+  group('audio', () {
+    test('every syllable and word has a clip', () {
+      for (final s in syllabary) {
+        expect(audioClips.containsKey(s.glyph), isTrue, reason: s.roman);
+      }
+      for (final w in allWords) {
+        expect(audioClips.containsKey(w.cherokee), isTrue, reason: w.english);
+      }
+    });
+
+    test('every clip file exists', () {
+      for (final c in audioClips.values) {
+        expect(File('assets/${c.$1}').existsSync(), isTrue, reason: c.$1);
       }
     });
   });

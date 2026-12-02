@@ -142,7 +142,10 @@ class ProfileScreen extends StatelessWidget {
                   'Sequoyah (ᏍᏏᏉᏯ) around 1821.\n\n'
                   'Words and spellings follow common teaching materials. Cherokee varies between communities, '
                   'and the syllabary does not show tone, so learn alongside fluent speakers whenever you can. '
-                  'This app does not yet include recorded audio.\n\n'
+                  'The speaker buttons use an approximate computer voice, made by having an open-source '
+                  'Portuguese voice (Piper "edresson", CC BY 4.0) read each syllable\'s sounds. It is NOT a '
+                  'fluent speaker: tone, vowel length and the nasal "v" are not right. Recordings by a fluent '
+                  'speaker will replace it.\n\n'
                   'Cherokee text uses the Noto Sans Cherokee font (SIL Open Font License).',
                   style: TextStyle(height: 1.45),
                 ),

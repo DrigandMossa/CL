@@ -6,6 +6,7 @@ import '../data/syllabary.dart';
 import '../models/exercise.dart';
 import '../state/progress.dart';
 import '../theme.dart';
+import 'speaker.dart';
 import 'trace_pad.dart';
 
 /// Common interface the lesson screen uses to check any exercise.
@@ -52,6 +53,13 @@ class InfoCardView extends StatefulWidget {
 
 class _InfoCardViewState extends ExerciseViewState<InfoCardView> {
   @override
+  void initState() {
+    super.initState();
+    final big = widget.card.big;
+    if (widget.card.isNew && big != null) Sound.play(big.split('\n').first);
+  }
+
+  @override
   bool get ready => true;
   @override
   Future<bool> evaluate() async => true;
@@ -96,10 +104,21 @@ class _InfoCardViewState extends ExerciseViewState<InfoCardView> {
             child: Column(
               children: [
                 for (final l in lines)
-                  Text(
-                    l,
-                    textAlign: TextAlign.center,
-                    style: cherokeeStyle(bigSize, color: scheme.onPrimaryContainer),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          l,
+                          textAlign: TextAlign.center,
+                          style: cherokeeStyle(bigSize, color: scheme.onPrimaryContainer),
+                        ),
+                      ),
+                      if (Sound.has(l)) ...[
+                        const SizedBox(width: 8),
+                        SpeakButton(l, size: lines.length > 1 ? 26 : 32, filled: lines.length == 1),
+                      ],
+                    ],
                   ),
                 if (c.subtitle != null) ...[
                   const SizedBox(height: 8),
@@ -133,6 +152,13 @@ class ChoiceView extends StatefulWidget {
 }
 
 class _ChoiceViewState extends ExerciseViewState<ChoiceView> {
+  @override
+  void initState() {
+    super.initState();
+    final listen = widget.ex.listen;
+    if (listen != null) Sound.play(listen);
+  }
+
   int? selected;
 
   @override
@@ -191,18 +217,42 @@ class _ChoiceViewState extends ExerciseViewState<ChoiceView> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Prompt(ex.prompt),
-        if (ex.big != null)
+        if (ex.listen != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 24),
             child: Center(
-              child: Text(
-                ex.big!,
-                textAlign: TextAlign.center,
-                style: ex.bigIsCherokee
-                    ? cherokeeStyle(ex.big!.runes.length > 3 ? 56 : 96, color: scheme.primary)
-                    : Theme.of(context).textTheme.displayMedium
-                          ?.copyWith(color: scheme.primary, fontWeight: FontWeight.w800),
+              child: SizedBox(
+                width: 96,
+                height: 96,
+                child: IconButton.filled(
+                  onPressed: () => Sound.play(ex.listen!),
+                  icon: const Icon(Icons.volume_up_rounded, size: 48),
+                  tooltip: 'Play again',
+                ),
               ),
+            ),
+          ),
+        if (ex.big != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 24),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: Text(
+                    ex.big!,
+                    textAlign: TextAlign.center,
+                    style: ex.bigIsCherokee
+                        ? cherokeeStyle(ex.big!.runes.length > 3 ? 56 : 96, color: scheme.primary)
+                        : Theme.of(context).textTheme.displayMedium
+                              ?.copyWith(color: scheme.primary, fontWeight: FontWeight.w800),
+                  ),
+                ),
+                if (ex.bigIsCherokee && Sound.has(ex.big!)) ...[
+                  const SizedBox(width: 8),
+                  SpeakButton(ex.big!, size: 30, filled: true),
+                ],
+              ],
             ),
           ),
         if (ex.cherokeeOptions)
@@ -247,6 +297,7 @@ class _MatchViewState extends ExerciseViewState<MatchView> {
 
   void _tap(bool isLeft, int pair) {
     if (locked || matched.contains(pair)) return;
+    if (isLeft) Sound.play(widget.ex.pairs[pair].$1);
     setState(() {
       wrongLeft = wrongRight = null;
       if (isLeft) {
@@ -429,6 +480,7 @@ class _BuildWordViewState extends ExerciseViewState<BuildWordView> {
               chosen.contains(i)
                   ? _tile(ex.tiles[i], null, ghost: true)
                   : _tile(ex.tiles[i], () {
+                      Sound.play(ex.tiles[i]);
                       setState(() => chosen.add(i));
                       widget.onChanged();
                     }),

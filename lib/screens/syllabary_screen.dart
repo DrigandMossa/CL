@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/syllabary.dart';
 import '../state/progress.dart';
 import '../theme.dart';
+import '../widgets/speaker.dart';
 import 'trace_screen.dart';
 
 class SyllabaryScreen extends StatefulWidget {
@@ -152,6 +153,7 @@ class _SyllabaryScreenState extends State<SyllabaryScreen> {
 }
 
 void showSyllableSheet(BuildContext context, Syllable s) {
+  Sound.play(s.glyph);
   showModalBottomSheet(
     context: context,
     showDragHandle: true,
@@ -164,10 +166,13 @@ void showSyllableSheet(BuildContext context, Syllable s) {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                s.glyph,
-                textAlign: TextAlign.center,
-                style: cherokeeStyle(120, color: scheme.primary),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(s.glyph, style: cherokeeStyle(120, color: scheme.primary)),
+                  const SizedBox(width: 12),
+                  SpeakButton(s.glyph, size: 36, filled: true),
+                ],
               ),
               Text(
                 s.roman,
