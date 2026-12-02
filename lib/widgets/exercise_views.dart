@@ -1,6 +1,10 @@
 import 'dart:math';
 
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:record/record.dart';
 
 import '../data/syllabary.dart';
 import '../models/exercise.dart';
@@ -30,6 +34,7 @@ Widget buildExerciseView(Exercise e, GlobalKey key, VoidCallback onChanged) => s
   MatchPairs() => MatchView(key: key, ex: e, onChanged: onChanged),
   BuildWord() => BuildWordView(key: key, ex: e, onChanged: onChanged),
   TraceTask() => TraceView(key: key, ex: e, onChanged: onChanged),
+  SpeakTask() => SpeakView(key: key, ex: e, onChanged: onChanged),
 };
 
 class _Prompt extends StatelessWidget {
@@ -56,7 +61,7 @@ class _InfoCardViewState extends ExerciseViewState<InfoCardView> {
   void initState() {
     super.initState();
     final big = widget.card.big;
-    if (widget.card.isNew && big != null) Sound.play(big.split('\n').first);
+    if (widget.card.isNew && big != null) Sound.autoPlay(big.split('\n').first);
   }
 
   @override
@@ -582,3 +587,157 @@ class _TraceViewState extends ExerciseViewState<TraceView> {
 
 /// Small helper used by screens: a random sample.
 List<T> sample<T>(List<T> list, int n, [Random? rnd]) => (list.toList()..shuffle(rnd)).take(n).toList();
+
+// ---------------------------------------------------------------- Speak
+
+class SpeakView extends StatefulWidget {
+  const SpeakView({super.key, required this.ex, required this.onChanged});
+  final SpeakTask ex;
+  final VoidCallback onChanged;
+  @override
+  State<SpeakView> createState() => _SpeakViewState();
+}
+
+class _SpeakViewState extends ExerciseViewState<SpeakView> {
+  AudioRecorder? _rec;
+  bool recording = false;
+  String? mine;
+  bool skipped = false;
+  String? problem;
+
+  @override
+  void initState() {
+    super.initState();
+    Sound.autoPlay(widget.ex.text);
+  }
+
+  @override
+  void dispose() {
+    _rec?.dispose();
+    super.dispose();
+  }
+
+  @override
+  bool get ready => mine != null || skipped;
+
+  @override
+  Future<bool> evaluate() async => true;
+
+  @override
+  String? get note => skipped
+      ? 'Skipped. You can turn speaking exercises off in Lesson settings.'
+      : 'Compare your recording with the voice. Say it again until it feels natural.';
+
+  Future<void> _toggle() async {
+    if (locked) return;
+    try {
+      final rec = _rec ??= AudioRecorder();
+      if (recording) {
+        final path = await rec.stop();
+        setState(() {
+          recording = false;
+          mine = path;
+        });
+        widget.onChanged();
+        if (path != null) Sound.playFile(path);
+        return;
+      }
+      if (!await rec.hasPermission()) {
+        setState(() => problem = 'Microphone access is off. Allow it in your device settings, or skip for now.');
+        return;
+      }
+      final dir = await getTemporaryDirectory();
+      final path = '${dir.path}${Platform.pathSeparator}tsalagi_say.wav';
+      await rec.start(const RecordConfig(encoder: AudioEncoder.wav, numChannels: 1), path: path);
+      setState(() {
+        recording = true;
+        problem = null;
+      });
+    } catch (e) {
+      setState(() {
+        recording = false;
+        problem = 'Could not use the microphone on this device. You can skip this one.';
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ex = widget.ex;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const _Prompt('Say it out loud'),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Flexible(
+              child: Text(
+                ex.text,
+                textAlign: TextAlign.center,
+                style: cherokeeStyle(ex.text.runes.length > 3 ? 52 : 88, color: scheme.primary),
+              ),
+            ),
+            const SizedBox(width: 8),
+            SpeakButton(ex.text, size: 30, filled: true),
+          ],
+        ),
+        Text(
+          ex.english == null ? ex.roman : '${ex.roman}  ·  "${ex.english}"',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onSurfaceVariant),
+        ),
+        const SizedBox(height: 28),
+        Center(
+          child: SizedBox(
+            width: 96,
+            height: 96,
+            child: IconButton.filled(
+              onPressed: locked || skipped ? null : _toggle,
+              style: IconButton.styleFrom(backgroundColor: recording ? AppColors.bad : scheme.primary),
+              icon: Icon(recording ? Icons.stop_rounded : Icons.mic_rounded, size: 48),
+              tooltip: recording ? 'Stop' : 'Record yourself',
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          recording
+              ? 'Recording… tap to stop'
+              : (mine == null ? 'Tap the microphone and say it' : 'Nice! Tap again to re-record'),
+          textAlign: TextAlign.center,
+          style: TextStyle(color: recording ? AppColors.bad : scheme.onSurfaceVariant, fontWeight: FontWeight.w600),
+        ),
+        if (mine != null && !recording)
+          Center(
+            child: TextButton.icon(
+              onPressed: () => Sound.playFile(mine!),
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: const Text('Play my recording'),
+            ),
+          ),
+        if (problem != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              problem!,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: AppColors.bad),
+            ),
+          ),
+        const SizedBox(height: 8),
+        if (!locked && mine == null)
+          Center(
+            child: TextButton(
+              onPressed: () {
+                setState(() => skipped = true);
+                widget.onChanged();
+              },
+              child: const Text("CAN'T SPEAK NOW"),
+            ),
+          ),
+      ],
+    );
+  }
+}

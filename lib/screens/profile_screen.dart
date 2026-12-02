@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/course.dart';
 import '../state/progress.dart';
 import '../theme.dart';
+import '../widgets/lesson_settings.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -106,6 +107,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
         ),
+        const LessonSettingsCard(),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),

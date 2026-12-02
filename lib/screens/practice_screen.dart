@@ -66,7 +66,8 @@ class PracticeScreen extends StatelessWidget {
           () {
             Navigator.of(context).push(
               MaterialPageRoute(
-                builder: (_) => LessonScreen(title: 'Review', exercises: buildReview(progress.completed)),
+                builder: (_) =>
+                    LessonScreen(title: 'Review', exercises: progress.applySettings(buildReview(progress.completed))),
               ),
             );
           },

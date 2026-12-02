@@ -65,3 +65,14 @@ class TraceTask extends Exercise {
   final String glyph;
   final String roman;
 }
+
+/// Say a syllable, word or phrase out loud after hearing it.
+///
+/// There is no speech recognizer for Cherokee, so the learner records
+/// themselves, compares with the model clip, and checks it off.
+class SpeakTask extends Exercise {
+  const SpeakTask({required this.text, required this.roman, this.english});
+  final String text;
+  final String roman;
+  final String? english;
+}

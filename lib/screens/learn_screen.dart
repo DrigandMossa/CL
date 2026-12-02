@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/course.dart';
 import '../state/progress.dart';
 import '../theme.dart';
+import '../widgets/lesson_settings.dart';
 import 'lesson_screen.dart';
 
 class LearnScreen extends StatelessWidget {
@@ -82,6 +83,11 @@ class StatsBar extends StatelessWidget {
               ),
               const SizedBox(width: 18),
               chip(Icons.bolt, AppColors.gold, '${progress.xp}', 'Total XP'),
+              IconButton(
+                tooltip: 'Lesson settings',
+                onPressed: () => showLessonSettings(context),
+                icon: const Icon(Icons.tune),
+              ),
             ],
           ),
           const SizedBox(height: 10),
@@ -273,8 +279,11 @@ class _LessonNode extends StatelessWidget {
                     Navigator.pop(ctx);
                     Navigator.of(context).push(
                       MaterialPageRoute(
-                        builder: (_) =>
-                            LessonScreen(title: lesson.title, lessonId: lesson.id, exercises: buildLesson(lesson)),
+                        builder: (_) => LessonScreen(
+                          title: lesson.title,
+                          lessonId: lesson.id,
+                          exercises: ProgressScope.read(context).applySettings(buildLesson(lesson)),
+                        ),
                       ),
                     );
                   },

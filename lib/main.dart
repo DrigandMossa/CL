@@ -6,10 +6,12 @@ import 'screens/profile_screen.dart';
 import 'screens/syllabary_screen.dart';
 import 'state/progress.dart';
 import 'theme.dart';
+import 'widgets/speaker.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final progress = await Progress.load();
+  Sound.autoplayEnabled = () => progress.autoplaySounds;
   runApp(TsalagiApp(progress: progress));
 }
 

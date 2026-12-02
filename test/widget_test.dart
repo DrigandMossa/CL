@@ -168,6 +168,25 @@ void main() {
       expect(p.perfectLessons, 2);
     });
 
+    test('lesson settings remove listening and speaking exercises', () async {
+      final p = Progress.memory();
+      final lesson = allLessons.firstWhere((l) => l.id == 'v-greet1');
+      final all = buildLesson(lesson, random: Random(1));
+      expect(all.whereType<SpeakTask>(), isNotEmpty);
+      expect(all.whereType<Choice>().where((c) => c.listen != null), isNotEmpty);
+
+      // Defaults: listening on, speaking off.
+      var steps = p.applySettings(all);
+      expect(steps.whereType<SpeakTask>(), isEmpty);
+      expect(steps.whereType<Choice>().where((c) => c.listen != null), isNotEmpty);
+
+      await p.setLessonSettings(listening: false, speaking: true);
+      steps = p.applySettings(all);
+      expect(steps.whereType<SpeakTask>(), isNotEmpty);
+      expect(steps.whereType<Choice>().where((c) => c.listen != null), isEmpty);
+      expect(p.toJson()['speaking'], isTrue);
+    });
+
     test('lessons unlock in order', () async {
       final p = Progress.memory();
       expect(p.isUnlocked(allLessons[0]), isTrue);
@@ -209,6 +228,23 @@ void main() {
     await tester.tap(find.text('CONTINUE'));
     await tester.pumpAndSettle();
     expect(find.text('Vowels  Ꭰ Ꭱ Ꭲ'), findsOneWidget);
+  });
+
+  testWidgets('lesson settings can be toggled from the Learn screen', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final progress = Progress.memory();
+    await tester.pumpWidget(TsalagiApp(progress: progress));
+    await tester.tap(find.byTooltip('Lesson settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Speaking exercises'), findsOneWidget);
+    await tester.tap(find.text('Speaking exercises'));
+    await tester.pumpAndSettle();
+    expect(progress.speakingExercises, isTrue);
+    await tester.tap(find.text('Listening exercises'));
+    await tester.pumpAndSettle();
+    expect(progress.listeningExercises, isFalse);
   });
 
   testWidgets('syllabary tab shows the full chart', (tester) async {

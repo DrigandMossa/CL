@@ -10,6 +10,8 @@ A gamified Cherokee language learning app for **Android** and **Windows**, built
 - **Vocabulary:** greetings, numbers 1–10, people and family, animals, colors, nature and food (about 60 words).
 - **Grammar:** how the syllabary works, pronoun prefixes on verbs (tsi-/ha-/ga-), possession (agi-/tsa-/u-), plurals with ani-, and question endings.
 - **Sound:** a speaker button on every letter, word and phrase, plus "What do you hear?" listening questions. The audio is an approximate computer voice for now (see below).
+- **Speaking:** optional "Say it out loud" exercises: hear the word, record yourself, and play both back to compare. There is no Cherokee speech recognizer, so this is self-checked.
+- **Lesson settings:** turn listening exercises, speaking exercises and automatic sound on or off (the sliders icon on the Learn screen, or the Progress tab). Speaking is off by default because it uses the microphone.
 - **Lessons:** multiple choice, match the pairs, spell-the-word with syllable tiles, and tracing. Wrong answers come back at the end of the lesson.
 - **Motivation:** XP, a daily goal, day streaks, hearts per lesson, perfect-lesson count, and a 7-day XP chart. Progress is saved on the device.
 

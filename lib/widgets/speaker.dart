@@ -13,7 +13,25 @@ class Sound {
   /// Turned off in widget tests, where there is no audio plugin.
   static bool enabled = true;
 
+  /// Whether new cards play by themselves (wired to the learner's setting).
+  static bool Function() autoplayEnabled = () => true;
+
   static AudioPlayer? _player;
+
+  /// Plays [text] only if automatic playback is on.
+  static Future<void> autoPlay(String text) => autoplayEnabled() ? play(text) : Future.value();
+
+  /// Plays a file recorded on this device.
+  static Future<void> playFile(String path) async {
+    if (!enabled) return;
+    try {
+      final p = _player ??= AudioPlayer()..setReleaseMode(ReleaseMode.stop);
+      await p.stop();
+      await p.play(DeviceFileSource(path));
+    } catch (e) {
+      debugPrint('Could not play $path: $e');
+    }
+  }
 
   static bool has(String text) => audioClips.containsKey(text.trim());
 

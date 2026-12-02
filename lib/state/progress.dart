@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/course.dart';
+import '../models/exercise.dart';
 
 String dayKey(DateTime d) => '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
@@ -20,6 +21,12 @@ class Progress extends ChangeNotifier {
   String? lastActiveDay;
   int dailyGoal = 30;
   int perfectLessons = 0;
+
+  /// Lesson settings.
+  bool listeningExercises = true;
+  bool speakingExercises = false;
+  bool autoplaySounds = true;
+
   final Set<String> completed = {};
   final Map<String, int> xpByDay = {};
   final Map<String, int> traced = {};
@@ -51,6 +58,9 @@ class Progress extends ChangeNotifier {
     lastActiveDay = j['lastActiveDay'] as String?;
     dailyGoal = j['dailyGoal'] as int? ?? 30;
     perfectLessons = j['perfectLessons'] as int? ?? 0;
+    listeningExercises = j['listening'] as bool? ?? true;
+    speakingExercises = j['speaking'] as bool? ?? false;
+    autoplaySounds = j['autoplay'] as bool? ?? true;
     completed.addAll((j['completed'] as List? ?? []).cast<String>());
     xpByDay.addAll((j['xpByDay'] as Map? ?? {}).cast<String, int>());
     traced.addAll((j['traced'] as Map? ?? {}).cast<String, int>());
@@ -63,6 +73,9 @@ class Progress extends ChangeNotifier {
     'lastActiveDay': lastActiveDay,
     'dailyGoal': dailyGoal,
     'perfectLessons': perfectLessons,
+    'listening': listeningExercises,
+    'speaking': speakingExercises,
+    'autoplay': autoplaySounds,
     'completed': completed.toList(),
     'xpByDay': xpByDay,
     'traced': traced,
@@ -123,6 +136,19 @@ class Progress extends ChangeNotifier {
     return _save();
   }
 
+  Future<void> setLessonSettings({bool? listening, bool? speaking, bool? autoplay}) {
+    listeningExercises = listening ?? listeningExercises;
+    speakingExercises = speaking ?? speakingExercises;
+    autoplaySounds = autoplay ?? autoplaySounds;
+    return _save();
+  }
+
+  /// Removes listening or speaking exercises the learner turned off.
+  List<Exercise> applySettings(List<Exercise> steps) => [
+    for (final e in steps)
+      if (!(e is Choice && e.listen != null && !listeningExercises) && !(e is SpeakTask && !speakingExercises)) e,
+  ];
+
   Future<void> setDailyGoal(int goal) {
     dailyGoal = goal;
     return _save();
@@ -143,6 +169,9 @@ class Progress extends ChangeNotifier {
 
 class ProgressScope extends InheritedNotifier<Progress> {
   const ProgressScope({super.key, required Progress progress, required super.child}) : super(notifier: progress);
+
+  /// Reads progress without rebuilding when it changes (for callbacks).
+  static Progress read(BuildContext context) => context.getInheritedWidgetOfExactType<ProgressScope>()!.notifier!;
 
   static Progress of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<ProgressScope>()!.notifier!;
 }

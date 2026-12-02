@@ -174,9 +174,11 @@ List<Exercise> _syllableLesson(List<Syllable> fresh, List<Syllable> learned, Ran
   for (final s in shuffled.take(4)) {
     out.add(rnd.nextBool() ? glyphToSound(s, pool, rnd) : soundToGlyph(s, pool, rnd));
   }
-  for (final s in (fresh.toList()..shuffle(rnd)).take(2)) {
+  final listenSay = fresh.toList()..shuffle(rnd);
+  for (final s in listenSay.take(2)) {
     out.add(listenToGlyph(s, pool, rnd));
   }
+  out.add(SpeakTask(text: listenSay.last.glyph, roman: listenSay.last.roman));
   out.add(TraceTask(glyph: shuffled.last.glyph, roman: shuffled.last.roman));
   return out;
 }
@@ -265,6 +267,9 @@ List<Exercise> _vocabLesson(List<Word> words, Random rnd) {
   for (final w in shuffled.take(2)) {
     out.add(listenToMeaning(w, pool, rnd));
   }
+  for (final w in shuffled.reversed.take(2)) {
+    out.add(SpeakTask(text: w.cherokee, roman: w.roman, english: w.english));
+  }
   out.add(meaningToWord(shuffled.last, pool, rnd));
   return out;
 }
@@ -298,6 +303,7 @@ List<Exercise> buildReview(Set<String> completedIds, {Random? random}) {
     if (single.isNotEmpty) out.add(buildWord(single.first, rnd));
   }
   out.add(TraceTask(glyph: s.first.glyph, roman: s.first.roman));
+  out.add(SpeakTask(text: s.last.glyph, roman: s.last.roman));
   out.shuffle(rnd);
   return out;
 }

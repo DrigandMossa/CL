@@ -153,7 +153,7 @@ class _SyllabaryScreenState extends State<SyllabaryScreen> {
 }
 
 void showSyllableSheet(BuildContext context, Syllable s) {
-  Sound.play(s.glyph);
+  Sound.autoPlay(s.glyph);
   showModalBottomSheet(
     context: context,
     showDragHandle: true,
