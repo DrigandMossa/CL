@@ -1,9 +1,9 @@
 {
  "Ꭰ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0041-Lessons01_to_10-000093635.mp3",
+  "file": "see-say-write/mp3/0057-Lessons01_to_10-000127065.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
+  "recognizer_rank": 7,
   "speaker": "01-m-ssw-chr",
   "transcription": "Ā."
  },
@@ -25,9 +25,9 @@
  },
  "ᎠᎨᏴ": {
   "dataset": "cno-syllabary",
-  "file": "cno/cno_cwl/Female.mp3",
+  "file": "cno/cno_cwl/Woman.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
+  "recognizer_rank": 2,
   "speaker": "cno-f-chr_2",
   "transcription": "ᎠᎨᏴ"
  },
@@ -41,10 +41,10 @@
  },
  "ᎠᎹ": {
   "dataset": "cno-syllabary",
-  "file": "cno/cno_cwl/Salt.mp3",
+  "file": "cno/cno_cwl/Water.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
-  "speaker": "cno-m-chr_2",
+  "speaker": "cno-f-chr_2",
   "transcription": "ᎠᎹ"
  },
  "ᎠᏂ": {
@@ -57,10 +57,10 @@
  },
  "ᎠᏍᎦᏯ": {
   "dataset": "cno-syllabary",
-  "file": "cno/cno_cwl/Sire.mp3",
+  "file": "cno/cno_cwl/Man.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
-  "speaker": "cno-f-chr_2",
+  "recognizer_rank": 3,
+  "speaker": "cno-m-chr_2",
   "transcription": "ᎠᏍᎦᏯ"
  },
  "ᎠᏣᏗ": {
@@ -73,7 +73,7 @@
  },
  "ᎠᏥᎸ": {
   "dataset": "cno-syllabary",
-  "file": "cno/cno_cwl/Slew.mp3",
+  "file": "cno/cno_cwl/Fire.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
   "speaker": "cno-f-chr_2",
@@ -81,10 +81,10 @@
  },
  "ᎠᏧᏣ": {
   "dataset": "cno-syllabary",
-  "file": "cno/cno_cwl/Lad.mp3",
+  "file": "cno/cno_cwl/Boy.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
-  "speaker": "cno-m-chr_1",
+  "speaker": "cno-f-chr_2",
   "transcription": "ᎠᏧᏣ"
  },
  "ᎡᎵᏏ": {
@@ -121,9 +121,9 @@
  },
  "Ꭲ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0093-Lessons01_to_10-000200665.mp3",
+  "file": "see-say-write/mp3/0112-Lessons01_to_10-000238365.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 2,
+  "recognizer_rank": 32,
   "speaker": "01-m-ssw-chr",
   "transcription": "Ī."
  },
@@ -145,25 +145,25 @@
  },
  "ᎣᏍᏓ": {
   "dataset": "walc-1",
-  "file": "walc-1/mp3/0670-Chapter_6_6.3_6.3.9-000000000.mp3",
+  "file": "walc-1/mp3/0118-Chapter_2_2.5_2.5.8-000000435.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
-  "speaker": "04-f-walc1",
+  "speaker": "01-m-walc1",
   "transcription": "Ő:sda"
  },
  "ᎣᏏᏲ": {
   "dataset": "walc-1",
-  "file": "walc-1/mp3/0206-Chapter_3_3.5_3.5.1-000000000.mp3",
+  "file": "walc-1/mp3/0005-Chapter_1_1.1_1.2.1-000000000.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
-  "speaker": "03-f-walc1",
-  "transcription": "O:síyo,"
+  "speaker": "02-f-walc1",
+  "transcription": "O:síyo"
  },
  "Ꭴ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0320-Lessons11_to_20-000361875.mp3",
+  "file": "see-say-write/mp3/0303-Lessons11_to_20-000324255.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 23,
+  "recognizer_rank": 34,
   "speaker": "01-m-ssw-chr",
   "transcription": "Ū."
  },
@@ -184,12 +184,12 @@
   "transcription": "U:ji"
  },
  "ᎥᎥ": {
-  "dataset": "walc-1",
-  "file": "walc-1/mp3/0760-Chapter_6_6.7_6.7.8-000000000.mp3",
+  "dataset": "cno-syllabary",
+  "file": "cno/cno_cwl/Yes.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
-  "speaker": "04-f-walc1",
-  "transcription": "Vv"
+  "recognizer_rank": 3,
+  "speaker": "cno-m-chr_2",
+  "transcription": "ᎥᎥ"
  },
  "ᎥᏝ": {
   "dataset": "cno-syllabary",
@@ -201,9 +201,9 @@
  },
  "Ꭶ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0184-Lessons11_to_20-000058525.mp3",
+  "file": "see-say-write/mp3/0284-Lessons11_to_20-000284405.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 2,
+  "recognizer_rank": 18,
   "speaker": "01-m-ssw-chr",
   "transcription": "Gā."
  },
@@ -232,19 +232,19 @@
   "transcription": "Gadò?"
  },
  "ᎦᏚ": {
-  "dataset": "walc-1",
-  "file": "walc-1/mp3/1120-Chapter_8_8.6_8.6.15-000000000.mp3",
+  "dataset": "cno-syllabary",
+  "file": "cno/cno_cwl/Bread.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
-  "speaker": "04-m-walc1",
-  "transcription": "Ga̋:du"
+  "recognizer_rank": 11,
+  "speaker": "cno-f-chr_2",
+  "transcription": "ᎦᏚ"
  },
  "ᎦᏬᏂᎭ": {
   "dataset": "walc-1",
-  "file": "walc-1/mp3/0711-Chapter_6_6.6_6.6.14-000000000.mp3",
+  "file": "walc-1/mp3/0091-Chapter_2_2.4_2.4.1-000000000.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
-  "speaker": "04-f-walc1",
+  "speaker": "01-m-walc1",
   "transcription": "Gawó:niha"
  },
  "ᎦᏬᏂᎯᏍᏗ": {
@@ -256,12 +256,12 @@
   "transcription": "ᎦᏬᏂᎯᏍᏗ"
  },
  "Ꭷ": {
-  "dataset": "wwacc",
-  "file": "wwacc/mp3/0176-WWConvoCherokee-10-000079795.mp3",
+  "dataset": "see-say-write",
+  "file": "see-say-write/mp3/0619-Lessons41_to_50-000027875.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 4,
-  "speaker": "01-m-wwacc",
-  "transcription": "ka"
+  "recognizer_rank": 22,
+  "speaker": "01-m-ssw-chr",
+  "transcription": "Kā."
  },
  "Ꭸ": {
   "dataset": "see-say-write",
@@ -273,9 +273,9 @@
  },
  "Ꭹ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0116-Lessons01_to_10-000247015.mp3",
+  "file": "see-say-write/mp3/0134-Lessons01_to_10-000281145.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 4,
+  "recognizer_rank": 16,
   "speaker": "01-m-ssw-chr",
   "transcription": "Gī."
  },
@@ -328,26 +328,26 @@
   "transcription": "Hī."
  },
  "ᎯᏍᎩ": {
-  "dataset": "walc-1",
-  "file": "walc-1/mp3/0270-Chapter_4_4.1_4.1.5-000000000.mp3",
+  "dataset": "cno-syllabary",
+  "file": "cno/cno_cwl/Five.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
-  "speaker": "02-m-walc1",
-  "transcription": "Hisgi"
+  "recognizer_rank": 5,
+  "speaker": "cno-f-chr_5",
+  "transcription": "ᎯᏍᎩ"
  },
  "Ꮅ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0040-Lessons01_to_10-000092305.mp3",
+  "file": "see-say-write/mp3/0108-Lessons01_to_10-000233165.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 15,
+  "recognizer_rank": 34,
   "speaker": "01-m-ssw-chr",
   "transcription": "Lī."
  },
  "Ꮆ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0110-Lessons01_to_10-000235665.mp3",
+  "file": "see-say-write/mp3/0091-Lessons01_to_10-000198065.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 2,
+  "recognizer_rank": 15,
   "speaker": "01-m-ssw-chr",
   "transcription": "Lō."
  },
@@ -359,14 +359,6 @@
   "speaker": "01-m-ssw-chr",
   "transcription": "Mē."
  },
- "Ꮋ": {
-  "dataset": "see-say-write",
-  "file": "see-say-write/mp3/1071-Lessons71_to_84-000389615.mp3",
-  "license": "CC BY-NC 4.0",
-  "recognizer_rank": 63,
-  "speaker": "01-m-ssw-chr",
-  "transcription": "Mī."
- },
  "Ꮍ": {
   "dataset": "see-say-write",
   "file": "see-say-write/mp3/1085-Lessons71_to_84-000437815.mp3",
@@ -377,17 +369,17 @@
  },
  "Ꮎ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0154-Lessons01_to_10-000318925.mp3",
+  "file": "see-say-write/mp3/0133-Lessons01_to_10-000280015.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
+  "recognizer_rank": 2,
   "speaker": "01-m-ssw-chr",
   "transcription": "Nā."
  },
  "Ꮏ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0583-Lessons31_to_40-000328195.mp3",
+  "file": "see-say-write/mp3/0570-Lessons31_to_40-000293405.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 22,
+  "recognizer_rank": 28,
   "speaker": "01-m-ssw-chr",
   "transcription": "Hnā."
  },
@@ -401,11 +393,11 @@
  },
  "Ꮒ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0774-Lessons51_to_60-000182735.mp3",
+  "file": "see-say-write/mp3/0365-Lessons21_to_30-000089485.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
+  "recognizer_rank": 15,
   "speaker": "01-m-ssw-chr",
-  "transcription": "Ni!"
+  "transcription": "Nī."
  },
  "ᏂᎯ": {
   "dataset": "cno-syllabary",
@@ -425,9 +417,9 @@
  },
  "Ꮕ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0252-Lessons11_to_20-000209435.mp3",
+  "file": "see-say-write/mp3/0268-Lessons11_to_20-000247485.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 3,
+  "recognizer_rank": 4,
   "speaker": "01-m-ssw-chr",
   "transcription": "Nv̄."
  },
@@ -441,19 +433,11 @@
  },
  "ᏅᏯ": {
   "dataset": "cno-syllabary",
-  "file": "cno/cno_cwl/Stone.mp3",
+  "file": "cno/cno_cwl/Rock.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
-  "speaker": "cno-m-chr_2",
+  "speaker": "cno-m-chr_1",
   "transcription": "ᏅᏯ"
- },
- "Ꮖ": {
-  "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0426-Lessons21_to_30-000229595.mp3",
-  "license": "CC BY-NC 4.0",
-  "recognizer_rank": 61,
-  "speaker": "01-m-ssw-chr",
-  "transcription": "Gwā."
  },
  "Ꮗ": {
   "dataset": "see-say-write",
@@ -465,7 +449,7 @@
  },
  "Ꮜ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0131-Lessons01_to_10-000277925.mp3",
+  "file": "see-say-write/mp3/0092-Lessons01_to_10-000199465.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 2,
   "speaker": "01-m-ssw-chr",
@@ -489,23 +473,23 @@
  },
  "Ꮝ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0231-Lessons11_to_20-000166805.mp3",
+  "file": "see-say-write/mp3/0187-Lessons11_to_20-000067005.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
   "speaker": "01-m-ssw-chr",
-  "transcription": "s."
+  "transcription": "s"
  },
  "ᏎᎷ": {
   "dataset": "cno-syllabary",
-  "file": "cno/cno_cwl/Maize.mp3",
+  "file": "cno/cno_cwl/Corn.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
-  "speaker": "cno-m-chr_2",
+  "speaker": "cno-m-chr_1",
   "transcription": "ᏎᎷ"
  },
  "Ꮟ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0288-Lessons11_to_20-000289645.mp3",
+  "file": "see-say-write/mp3/0254-Lessons11_to_20-000214745.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
   "speaker": "01-m-ssw-chr",
@@ -513,7 +497,7 @@
  },
  "ᏐᏁᎳ": {
   "dataset": "cno-syllabary",
-  "file": "cno/cno_cwl/Quinine.mp3",
+  "file": "cno/cno_cwl/Nine.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
   "speaker": "cno-f-chr_2",
@@ -529,9 +513,9 @@
  },
  "Ꮡ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0106-Lessons01_to_10-000230685.mp3",
+  "file": "see-say-write/mp3/0087-Lessons01_to_10-000192935.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
+  "recognizer_rank": 8,
   "speaker": "01-m-ssw-chr",
   "transcription": "Sū."
  },
@@ -553,10 +537,10 @@
  },
  "ᏓᎦᏏ": {
   "dataset": "cno-syllabary",
-  "file": "cno/cno_cwl/Padlock.mp3",
+  "file": "cno/cno_cwl/Terrapin.mp3",
   "license": "CC BY-NC 4.0",
   "recognizer_rank": 1,
-  "speaker": "cno-m-chr_2",
+  "speaker": "cno-f-chr_2",
   "transcription": "ᏓᎦᏏ"
  },
  "ᏓᎶᏂᎨ": {
@@ -577,9 +561,9 @@
  },
  "Ꮧ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0201-Lessons11_to_20-000098195.mp3",
+  "file": "see-say-write/mp3/0215-Lessons11_to_20-000129215.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 8,
+  "recognizer_rank": 17,
   "speaker": "01-m-ssw-chr",
   "transcription": "Dī."
  },
@@ -601,9 +585,9 @@
  },
  "Ꮪ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0283-Lessons11_to_20-000283265.mp3",
+  "file": "see-say-write/mp3/0229-Lessons11_to_20-000164455.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 18,
+  "recognizer_rank": 46,
   "speaker": "01-m-ssw-chr",
   "transcription": "Dū."
  },
@@ -625,9 +609,9 @@
  },
  "Ꮳ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0369-Lessons21_to_30-000096465.mp3",
+  "file": "see-say-write/mp3/0407-Lessons21_to_30-000188595.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
+  "recognizer_rank": 2,
   "speaker": "01-m-ssw-chr",
   "transcription": "Jā."
  },
@@ -665,9 +649,9 @@
  },
  "Ꮶ": {
   "dataset": "see-say-write",
-  "file": "see-say-write/mp3/0582-Lessons31_to_40-000327265.mp3",
+  "file": "see-say-write/mp3/0567-Lessons31_to_40-000286405.mp3",
   "license": "CC BY-NC 4.0",
-  "recognizer_rank": 1,
+  "recognizer_rank": 2,
   "speaker": "01-m-ssw-chr",
   "transcription": "Jō."
  },

@@ -142,6 +142,7 @@ class _InfoCardViewState extends ExerciseViewState<InfoCardView> {
         if (c.body != null) ...[
           const SizedBox(height: 20),
           Text(c.body!, style: Theme.of(context).textTheme.bodyLarge?.copyWith(height: 1.5)),
+          ListenChips(c.body!),
         ],
       ],
     );
@@ -177,6 +178,9 @@ class _ChoiceViewState extends ExerciseViewState<ChoiceView> {
   @override
   String? get note => widget.ex.note;
 
+  /// True when the learner must pick a symbol by its sound (heard, or written in Latin letters).
+  bool get _soundIsTheQuestion => widget.ex.listen != null || (widget.ex.big != null && !widget.ex.bigIsCherokee);
+
   @override
   Widget build(BuildContext context) {
     final ex = widget.ex;
@@ -206,15 +210,25 @@ class _ChoiceViewState extends ExerciseViewState<ChoiceView> {
                   setState(() => selected = i);
                   widget.onChanged();
                 },
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: ex.cherokeeOptions ? 10 : 18),
-            child: Text(
-              ex.options[i],
-              textAlign: ex.cherokeeOptions ? TextAlign.center : TextAlign.start,
-              style: ex.cherokeeOptions
-                  ? cherokeeStyle(ex.options[i].runes.length > 2 ? 34 : 48)
-                  : Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-            ),
+          child: Stack(
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: ex.cherokeeOptions ? 10 : 18),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Text(
+                    ex.options[i],
+                    textAlign: ex.cherokeeOptions ? TextAlign.center : TextAlign.start,
+                    style: ex.cherokeeOptions
+                        ? cherokeeStyle(ex.options[i].runes.length > 2 ? 34 : 48)
+                        : Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+              // Listening would give the answer away in sound exercises, so there it appears after checking.
+              if (ex.cherokeeOptions && Sound.has(ex.options[i]) && (locked || !_soundIsTheQuestion))
+                Positioned(top: 4, right: 4, child: SpeakButton(ex.options[i], size: 20, compact: true)),
+            ],
           ),
         ),
       );
@@ -304,7 +318,6 @@ class _MatchViewState extends ExerciseViewState<MatchView> {
 
   void _tap(bool isLeft, int pair) {
     if (locked || matched.contains(pair)) return;
-    if (isLeft) Sound.play(widget.ex.pairs[pair].$1);
     setState(() {
       wrongLeft = wrongRight = null;
       if (isLeft) {
@@ -357,12 +370,20 @@ class _MatchViewState extends ExerciseViewState<MatchView> {
               child: Center(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(
-                    text,
-                    textAlign: TextAlign.center,
-                    style: isLeft
-                        ? cherokeeStyle(text.runes.length > 3 ? 22 : 32)
-                        : Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          text,
+                          textAlign: TextAlign.center,
+                          style: isLeft
+                              ? cherokeeStyle(text.runes.length > 3 ? 22 : 32)
+                              : Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      if (isLeft && Sound.has(text)) SpeakButton(text, size: 20, compact: true),
+                    ],
                   ),
                 ),
               ),
@@ -457,7 +478,13 @@ class _BuildWordViewState extends ExerciseViewState<BuildWordView> {
           style: Theme.of(context).textTheme.headlineMedium
               ?.copyWith(color: scheme.primary, fontWeight: FontWeight.w800),
         ),
-        Text(ex.roman, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onSurfaceVariant)),
+        Row(
+          children: [
+            Text(ex.roman, style: Theme.of(context).textTheme.titleMedium?.copyWith(color: scheme.onSurfaceVariant)),
+            // Hearing the word before answering would give the spelling away.
+            if (locked && Sound.has(ex.answer.join())) SpeakButton(ex.answer.join(), size: 24),
+          ],
+        ),
         const SizedBox(height: 20),
         Container(
           constraints: const BoxConstraints(minHeight: 96),
@@ -487,7 +514,6 @@ class _BuildWordViewState extends ExerciseViewState<BuildWordView> {
               chosen.contains(i)
                   ? _tile(ex.tiles[i], null, ghost: true)
                   : _tile(ex.tiles[i], () {
-                      Sound.play(ex.tiles[i]);
                       setState(() => chosen.add(i));
                       widget.onChanged();
                     }),
@@ -539,7 +565,12 @@ class _TraceViewState extends ExerciseViewState<TraceView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Prompt('Trace "${widget.ex.roman}"'),
+        Row(
+          children: [
+            Expanded(child: _Prompt('Trace "${widget.ex.roman}"')),
+            SpeakButton(widget.ex.glyph, size: 26),
+          ],
+        ),
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: Text(

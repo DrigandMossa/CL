@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/exercise.dart';
 import '../state/progress.dart';
 import '../theme.dart';
+import '../widgets/speaker.dart';
 import '../widgets/exercise_views.dart';
 
 const maxHearts = 5;
@@ -272,6 +273,7 @@ class _LessonScreenState extends State<LessonScreen> {
             const SizedBox(height: 6),
             Text(fb.note!, style: TextStyle(color: scheme.onSurface)),
           ],
+          ListenChips('${fb.correction ?? ''} ${fb.note ?? ''} ${fb.correct ? _praise() : ''}'),
           const SizedBox(height: 14),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: color),
@@ -350,7 +352,17 @@ class LessonCompleteScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const Spacer(),
-                  Text('ᎣᏍᏓ', style: cherokeeStyle(96, color: theme.colorScheme.primary)),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: FittedBox(
+                          child: Text('ᎣᏍᏓ', style: cherokeeStyle(96, color: theme.colorScheme.primary)),
+                        ),
+                      ),
+                      const SpeakButton('ᎣᏍᏓ', size: 32),
+                    ],
+                  ),
                   Text('osda · well done', style: theme.textTheme.titleMedium),
                   const SizedBox(height: 12),
                   Text(

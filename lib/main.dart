@@ -71,7 +71,12 @@ class _HomeShellState extends State<HomeShell> {
                 labelType: NavigationRailLabelType.all,
                 leading: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12),
-                  child: Text('ᏣᎳᎩ', style: cherokeeStyle(26, color: Theme.of(context).colorScheme.primary)),
+                  child: Column(
+                    children: [
+                      Text('ᏣᎳᎩ', style: cherokeeStyle(26, color: Theme.of(context).colorScheme.primary)),
+                      const SpeakButton('ᏣᎳᎩ', size: 20),
+                    ],
+                  ),
                 ),
                 destinations: [
                   for (final d in dests)

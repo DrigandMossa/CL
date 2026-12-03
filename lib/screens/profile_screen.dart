@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/course.dart';
 import '../state/progress.dart';
 import '../theme.dart';
+import '../widgets/speaker.dart';
 import '../widgets/lesson_settings.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -139,21 +140,8 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 Text('About this course', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
                 const SizedBox(height: 8),
-                const Text(
-                  'ᏣᎳᎩ ᎦᏬᏂᎯᏍᏗ (Tsalagi Gawonihisdi) is the Cherokee language. The syllabary was created by '
-                  'Sequoyah (ᏍᏏᏉᏯ) around 1821.\n\n'
-                  'Words and spellings follow common teaching materials. Cherokee varies between communities, '
-                  'and the syllabary does not show tone, so learn alongside fluent speakers whenever you can. '
-                  'Most sounds are real recordings of fluent Cherokee speakers from the Cherokee Nation word '
-                  'list, "We Are Learning Cherokee" and "See Say Write" (CherokeeLanguage audio collection, '
-                  'CC BY-NC 4.0). The rest use a computer voice (Piper "lessac") tuned to sound as close to '
-                  'those recordings as possible. It is not a fluent speaker: tone is not right.\n\n'
-                  'Speaking exercises are checked on your device by a multilingual phone recognizer '
-                  '(Allosaurus, GPL-3.0) limited to Cherokee sounds. It has not been tested with fluent '
-                  'speakers yet, so treat its verdict as a guide.\n\n'
-                  'Cherokee text uses the Noto Sans Cherokee font (SIL Open Font License).',
-                  style: TextStyle(height: 1.45),
-                ),
+                const Text(_about, style: TextStyle(height: 1.45)),
+                const ListenChips(_about),
               ],
             ),
           ),
@@ -187,3 +175,17 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 }
+
+const _about =
+    'ᏣᎳᎩ ᎦᏬᏂᎯᏍᏗ (Tsalagi Gawonihisdi) is the Cherokee language. The syllabary was created by '
+    'Sequoyah (ᏍᏏᏉᏯ) around 1821.\n\n'
+    'Words and spellings follow common teaching materials. Cherokee varies between communities, '
+    'and the syllabary does not show tone, so learn alongside fluent speakers whenever you can. '
+    'Most sounds are real recordings of fluent Cherokee speakers from the Cherokee Nation word '
+    'list, "We Are Learning Cherokee" and "See Say Write" (CherokeeLanguage audio collection, '
+    'CC BY-NC 4.0). The rest use a computer voice (Piper "lessac") tuned to sound as close to '
+    'those recordings as possible. It is not a fluent speaker: tone is not right.\n\n'
+    'Speaking exercises are checked on your device by a multilingual phone recognizer '
+    '(Allosaurus, GPL-3.0) limited to Cherokee sounds. It was tested on recordings of fluent '
+    'speakers, but treat its verdict as a guide.\n\n'
+    'Cherokee text uses the Noto Sans Cherokee font (SIL Open Font License).';

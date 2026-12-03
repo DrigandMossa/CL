@@ -88,6 +88,20 @@ void main() {
       }
     });
 
+    test('every Cherokee word shown in the app has a clip', () {
+      final run = RegExp('[\u13A0-\u13F4]+(?: [\u13A0-\u13F4]+)*');
+      for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+        if (!f.path.endsWith('.dart') || f.path.endsWith('strokes.dart') || f.path.endsWith('audio_manifest.dart')) {
+          continue;
+        }
+        for (final m in run.allMatches(f.readAsStringSync())) {
+          for (final w in [m.group(0)!, ...m.group(0)!.split(' ')]) {
+            expect(audioClips.containsKey(w), isTrue, reason: '$w in ${f.path}');
+          }
+        }
+      }
+    });
+
     test('every clip folder is bundled in pubspec.yaml', () {
       final pubspec = File('pubspec.yaml').readAsStringSync();
       for (final c in audioClips.values) {
@@ -270,5 +284,21 @@ void main() {
     await tester.tap(find.text('Uniquely Cherokee (55)'));
     await tester.pumpAndSettle();
     expect(find.text('looks like D'), findsNothing);
+  });
+
+  testWidgets('sound plays only when a speaker button is tapped', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    Sound.played.clear();
+    await tester.pumpWidget(TsalagiApp(progress: Progress.memory()));
+    await tester.tap(find.text('Syllabary'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ꭰ').first);
+    await tester.pumpAndSettle();
+    expect(Sound.played, isEmpty, reason: 'opening a letter must not play it');
+    await tester.tap(find.byTooltip('Listen').last);
+    await tester.pump();
+    expect(Sound.played, ['Ꭰ']);
   });
 }

@@ -92,8 +92,8 @@ def key(text):
 def collect_texts():
     texts = set(GLYPH_ROMAN)  # every single character
     run = re.compile('[Ꭰ-Ᏼ]+(?: [Ꭰ-Ᏼ]+)*')
-    for f in (ROOT / 'lib' / 'data').glob('*.dart'):
-        if f.name == 'strokes.dart':
+    for f in (ROOT / 'lib').rglob('*.dart'):
+        if f.name in ('strokes.dart', 'audio_manifest.dart'):
             continue
         src = f.read_text()
         for m in run.finditer(src):

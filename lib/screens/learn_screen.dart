@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/course.dart';
 import '../state/progress.dart';
 import '../theme.dart';
+import '../widgets/speaker.dart';
 import '../widgets/lesson_settings.dart';
 import 'lesson_screen.dart';
 
@@ -74,6 +75,7 @@ class StatsBar extends StatelessWidget {
                 'ᏣᎳᎩ',
                 style: cherokeeStyle(28, color: scheme.primary, weight: FontWeight.w700),
               ),
+              const SpeakButton('ᏣᎳᎩ', size: 20, compact: true),
               const Spacer(),
               chip(
                 Icons.local_fire_department,

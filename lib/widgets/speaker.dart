@@ -48,7 +48,11 @@ class Sound {
 
   static bool isReal(String text) => audioClips[text.trim()]?.$2 ?? false;
 
+  /// Every clip requested, in order (for tests: sound must only play when asked for).
+  static final List<String> played = [];
+
   static Future<void> play(String text) async {
+    played.add(text.trim());
     final clip = audioClips[text.trim()];
     if (!enabled || clip == null) return;
     if (Platform.isWindows) {
@@ -72,11 +76,14 @@ class Sound {
 /// A round speaker button that says [text] aloud. Renders nothing if there is
 /// no clip for [text].
 class SpeakButton extends StatelessWidget {
-  const SpeakButton(this.text, {super.key, this.size = 28, this.filled = false});
+  const SpeakButton(this.text, {super.key, this.size = 28, this.filled = false, this.compact = false});
 
   final String text;
   final double size;
   final bool filled;
+
+  /// Small, padding-free version for tight spots such as tiles.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -92,7 +99,49 @@ class SpeakButton extends StatelessWidget {
               icon: icon,
               style: IconButton.styleFrom(backgroundColor: scheme.secondary, foregroundColor: scheme.onSecondary),
             )
-          : IconButton(onPressed: () => Sound.play(text), icon: icon, color: scheme.secondary),
+          : IconButton(
+              onPressed: () => Sound.play(text),
+              icon: icon,
+              color: scheme.secondary,
+              padding: compact ? EdgeInsets.zero : null,
+              visualDensity: compact ? VisualDensity.compact : null,
+              constraints: compact ? BoxConstraints.tight(Size.square(size + 8)) : null,
+            ),
+    );
+  }
+}
+
+final _cherokeeRun = RegExp('[Ꭰ-Ᏼ]+(?: [Ꭰ-Ᏼ]+)*');
+
+/// The Cherokee words and phrases in [text], in order, without repeats.
+List<String> cherokeeRuns(String text) => {for (final m in _cherokeeRun.allMatches(text)) m.group(0)!}.toList();
+
+/// A row of small "listen" chips, one for each Cherokee word or phrase found in [text].
+/// Used under paragraphs that mention Cherokee words inline.
+class ListenChips extends StatelessWidget {
+  const ListenChips(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final runs = cherokeeRuns(text).where(Sound.has).toList();
+    if (runs.isEmpty) return const SizedBox.shrink();
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final r in runs)
+            ActionChip(
+              avatar: Icon(Icons.volume_up_rounded, size: 18, color: scheme.secondary),
+              label: Text(r, style: const TextStyle(fontFamily: 'NotoSansCherokee', fontSize: 16)),
+              tooltip: 'Listen',
+              onPressed: () => Sound.play(r),
+            ),
+        ],
+      ),
     );
   }
 }
