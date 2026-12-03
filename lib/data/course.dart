@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/exercise.dart';
+import 'audio_manifest.dart';
 import 'grammar.dart';
 import 'syllabary.dart';
 import 'vocab.dart';
@@ -305,5 +306,34 @@ List<Exercise> buildReview(Set<String> completedIds, {Random? random}) {
   out.add(TraceTask(glyph: s.first.glyph, roman: s.first.roman));
   out.add(SpeakTask(text: s.last.glyph, roman: s.last.roman));
   out.shuffle(rnd);
+  return out;
+}
+
+/// A speaking-only session: say learned syllables and words aloud and get them checked.
+/// Items with real speaker recordings come first so there is a fluent voice to copy.
+List<Exercise> buildSpeakingPractice(Set<String> completedIds, {Random? random}) {
+  final rnd = random ?? Random();
+  final syl = <Syllable>[];
+  final words = <Word>[];
+  for (final l in allLessons) {
+    if (!completedIds.contains(l.id)) continue;
+    syl.addAll(l.syllables);
+    words.addAll(l.words);
+  }
+  if (syl.isEmpty) syl.addAll(syllabaryRows[0].all);
+  if (words.isEmpty) words.addAll(allLessons.expand((l) => l.words).take(6));
+  List<T> pick<T>(List<T> items, String Function(T) text, int n) {
+    final withClip = items.where((x) => audioClips.containsKey(text(x))).toSet().toList()..shuffle(rnd);
+    final real = withClip.where((x) => audioClips[text(x)]!.$2).toList();
+    final rest = withClip.where((x) => !audioClips[text(x)]!.$2).toList();
+    // Mostly real recordings, with one computer-voice item for variety when there is one.
+    return [...real.take(n - (rest.isEmpty ? 0 : 1)), ...rest].take(n).toList()..shuffle(rnd);
+  }
+
+  final out = <Exercise>[
+    for (final s in pick(syl, (s) => s.glyph, 5)) SpeakTask(text: s.glyph, roman: s.roman),
+    for (final w in pick(words.where((w) => !w.isPhrase).toList(), (w) => w.cherokee, 5))
+      SpeakTask(text: w.cherokee, roman: w.roman, english: w.english),
+  ];
   return out;
 }

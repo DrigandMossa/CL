@@ -73,6 +73,20 @@ class PracticeScreen extends StatelessWidget {
           },
         ),
         card(
+          'Speaking practice',
+          'Hear a fluent speaker, then say syllables and words yourself. The app checks your pronunciation. +8 XP',
+          Icons.mic,
+          AppColors.good,
+          () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) =>
+                    LessonScreen(title: 'Speaking practice', exercises: buildSpeakingPractice(progress.completed)),
+              ),
+            );
+          },
+        ),
+        card(
           'Trace the letters',
           'Follow the numbered arrows over each symbol. Pick all letters, English look-alikes, or uniquely Cherokee ones. +2 XP per letter',
           Icons.draw_outlined,

@@ -162,6 +162,21 @@ void main() {
       expect(buildReview(allLessons.map((l) => l.id).toSet()), isNotEmpty);
     });
 
+    test('speaking practice is all speaking, with a voice to copy for each item', () {
+      for (final done in [<String>{}, allLessons.map((l) => l.id).toSet()]) {
+        final steps = buildSpeakingPractice(done, random: Random(1));
+        expect(steps.length, greaterThanOrEqualTo(6));
+        for (final e in steps) {
+          expect(e, isA<SpeakTask>());
+          expect(audioClips.containsKey((e as SpeakTask).text), isTrue, reason: e.text);
+        }
+        expect(
+          steps.where((e) => audioClips[(e as SpeakTask).text]!.$2).length,
+          greaterThanOrEqualTo(steps.length ~/ 2),
+        );
+      }
+    });
+
     test('lesson ids are unique', () {
       expect(allLessons.map((l) => l.id).toSet().length, allLessons.length);
     });
