@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/foundation.dart' show Uint8List;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/audio_manifest.dart';
@@ -28,20 +29,45 @@ class Sound {
   /// Plays a file recorded on this device.
   static Future<void> playFile(String path) async {
     if (!enabled) return;
-    if (Platform.isWindows) {
-      try {
-        if (WindowsSound.playBytes(await File(path).readAsBytes())) return;
-      } catch (e) {
-        debugPrint('PlaySound failed for $path: $e');
-      }
-    }
+    if (Platform.isWindows && _playOnWindows(await File(path).readAsBytes(), path)) return;
     try {
       final p = _player ??= AudioPlayer()..setReleaseMode(ReleaseMode.stop);
       await p.stop();
       await p.play(DeviceFileSource(path));
+      _report('$path: played with the media player');
     } catch (e) {
-      debugPrint('Could not play $path: $e');
+      _report('$path: media player failed: $e');
     }
+  }
+
+  /// What happened the last time a sound was played (shown by "Test sound").
+  static String lastReport = 'No sound played yet.';
+
+  static void _report(String s) {
+    lastReport = s;
+    debugPrint('Sound: $s');
+  }
+
+  /// Windows: try the built-in PlaySound from memory, then from a temp file.
+  static bool _playOnWindows(Uint8List wav, String name) {
+    final notes = <String>[];
+    try {
+      notes.add('${WindowsSound.outputDevices} audio output device(s)');
+      if (WindowsSound.playBytes(wav)) {
+        _report('$name: played with Windows PlaySound (${notes.join(', ')})');
+        return true;
+      }
+      notes.add('PlaySound from memory returned false');
+      if (WindowsSound.playViaFile(wav)) {
+        _report('$name: played with Windows PlaySound from a file (${notes.join(', ')})');
+        return true;
+      }
+      notes.add('PlaySound from file returned false');
+    } catch (e) {
+      notes.add('PlaySound error: $e');
+    }
+    _report('$name: ${notes.join('; ')}');
+    return false;
   }
 
   static bool has(String text) => audioClips.containsKey(text.trim());
@@ -58,17 +84,18 @@ class Sound {
     if (Platform.isWindows) {
       try {
         final data = await rootBundle.load('assets/${clip.$1}');
-        if (WindowsSound.playBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes))) return;
+        if (_playOnWindows(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), clip.$1)) return;
       } catch (e) {
-        debugPrint('PlaySound failed for ${clip.$1}: $e');
+        _report('${clip.$1}: could not load the sound file: $e');
       }
     }
     try {
       final p = _player ??= AudioPlayer()..setReleaseMode(ReleaseMode.stop);
       await p.stop();
       await p.play(AssetSource(clip.$1));
+      _report('${clip.$1}: played with the media player (${lastReport.split(': ').skip(1).join(': ')})');
     } catch (e) {
-      debugPrint('Could not play ${clip.$1}: $e');
+      _report('${clip.$1}: nothing worked. $lastReport; media player failed: $e');
     }
   }
 }

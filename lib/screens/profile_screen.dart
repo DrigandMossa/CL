@@ -148,6 +148,30 @@ class ProfileScreen extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
+          onPressed: () async {
+            await Sound.play('Ꭰ');
+            await Future<void>.delayed(const Duration(milliseconds: 300));
+            if (!context.mounted) return;
+            showDialog<void>(
+              context: context,
+              builder: (ctx) => AlertDialog(
+                title: const Text('Sound test'),
+                content: SelectableText(
+                  'You should have heard "a" (Ꭰ). If you heard nothing, send this to the app maker:\n\n'
+                  '${Sound.lastReport}',
+                ),
+                actions: [
+                  TextButton(onPressed: () => Sound.play('Ꭰ'), child: const Text('Play again')),
+                  FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+                ],
+              ),
+            );
+          },
+          icon: const Icon(Icons.volume_up_rounded),
+          label: const Text('Test sound'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
           style: OutlinedButton.styleFrom(foregroundColor: AppColors.bad),
           onPressed: () async {
             final ok = await showDialog<bool>(

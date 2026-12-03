@@ -1,4 +1,5 @@
 import 'dart:ffi';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
@@ -13,12 +14,20 @@ class WindowsSound {
   static const _sndAsync = 0x0001;
   static const _sndNoDefault = 0x0002;
   static const _sndMemory = 0x0004;
+  static const _sndFilename = 0x00020000;
 
   static final _playSound = DynamicLibrary.open(
     'winmm.dll',
   ).lookupFunction<Int32 Function(Pointer<Void>, IntPtr, Uint32), int Function(Pointer<Void>, int, int)>('PlaySoundW');
 
+  static final _waveOutGetNumDevs = DynamicLibrary.open('winmm.dll')
+      .lookupFunction<Uint32 Function(), int Function()>('waveOutGetNumDevs');
+
   static Pointer<Uint8>? _buffer;
+  static int _fileCounter = 0;
+
+  /// Number of audio output devices Windows reports (0 means no speakers/headphones found).
+  static int get outputDevices => _waveOutGetNumDevs();
 
   static void stop() {
     _playSound(nullptr, 0, 0);
@@ -34,5 +43,18 @@ class WindowsSound {
     b.asTypedList(wav.length).setAll(0, wav);
     _buffer = b;
     return _playSound(b.cast(), 0, _sndMemory | _sndAsync | _sndNoDefault) != 0;
+  }
+
+  /// Writes the WAV to a temporary file and plays it from there.
+  static bool playViaFile(Uint8List wav) {
+    stop();
+    final f = File('${Directory.systemTemp.path}\\tsalagi_clip_${_fileCounter++ % 4}.wav');
+    f.writeAsBytesSync(wav, flush: true);
+    final p = f.path.toNativeUtf16();
+    try {
+      return _playSound(p.cast(), 0, _sndFilename | _sndAsync | _sndNoDefault) != 0;
+    } finally {
+      calloc.free(p);
+    }
   }
 }
