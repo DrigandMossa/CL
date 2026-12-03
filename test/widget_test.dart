@@ -88,6 +88,14 @@ void main() {
       }
     });
 
+    test('every clip folder is bundled in pubspec.yaml', () {
+      final pubspec = File('pubspec.yaml').readAsStringSync();
+      for (final c in audioClips.values) {
+        final dir = 'assets/${c.$1.substring(0, c.$1.lastIndexOf('/') + 1)}';
+        expect(pubspec.contains('- $dir\n'), isTrue, reason: '$dir is not listed under flutter: assets:');
+      }
+    });
+
     test('every clip file exists', () {
       for (final c in audioClips.values) {
         expect(File('assets/${c.$1}').existsSync(), isTrue, reason: c.$1);

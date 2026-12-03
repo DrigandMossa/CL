@@ -10,5 +10,5 @@ Piper voice "en-us-lessac-low" (trained on the Blizzard 2013 Lessac data, which 
 by `tool/audio/tune_voice.py`, which compares the voice with the real recordings. Tone is not right
 in these clips.
 
-To replace a computer-voice clip with a real recording, put an MP3 with the same file name in
+To replace a computer-voice clip with a real recording, put a recording (any format ffmpeg reads, saved as .wav with the same file name) in
 `real/` and rerun `generate_audio.py`.

@@ -37,14 +37,14 @@ def main(src):
              '| Text | File | Speaker | Source | License |', '| --- | --- | --- | --- | --- |']
     for text, s in sorted(sources.items()):
         name = key(text).replace('_20_', '_')
-        out = REAL / f'{name}.mp3'
+        out = REAL / f'{name}.wav'
         subprocess.run(
             ['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src / s['file']), '-af',
              'silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.05,'
              'areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.1,areverse,'
              'loudnorm=I=-18:TP=-2,apad=pad_dur=0.15',
-             '-ac', '1', '-ar', '22050', '-b:a', '64k', str(out)], check=True)
-        lines.append(f"| {text} | {name}.mp3 | {s['speaker']} | {DATASETS[s['dataset']]} | {s['license']} |")
+             '-ac', '1', '-ar', '22050', '-c:a', 'pcm_s16le', str(out)], check=True)
+        lines.append(f"| {text} | {name}.wav | {s['speaker']} | {DATASETS[s['dataset']]} | {s['license']} |")
     (REAL / 'SOURCES.md').write_text('\n'.join(lines) + '\n')
     print(f'{len(sources)} real clips written to {REAL}')
 

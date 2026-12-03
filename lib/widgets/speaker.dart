@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/audio_manifest.dart';
+import 'windows_sound.dart';
 
 /// Plays pronunciation clips bundled in assets/audio.
 ///
@@ -24,6 +28,13 @@ class Sound {
   /// Plays a file recorded on this device.
   static Future<void> playFile(String path) async {
     if (!enabled) return;
+    if (Platform.isWindows) {
+      try {
+        if (WindowsSound.playBytes(await File(path).readAsBytes())) return;
+      } catch (e) {
+        debugPrint('PlaySound failed for $path: $e');
+      }
+    }
     try {
       final p = _player ??= AudioPlayer()..setReleaseMode(ReleaseMode.stop);
       await p.stop();
@@ -40,6 +51,14 @@ class Sound {
   static Future<void> play(String text) async {
     final clip = audioClips[text.trim()];
     if (!enabled || clip == null) return;
+    if (Platform.isWindows) {
+      try {
+        final data = await rootBundle.load('assets/${clip.$1}');
+        if (WindowsSound.playBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes))) return;
+      } catch (e) {
+        debugPrint('PlaySound failed for ${clip.$1}: $e');
+      }
+    }
     try {
       final p = _player ??= AudioPlayer()..setReleaseMode(ReleaseMode.stop);
       await p.stop();
