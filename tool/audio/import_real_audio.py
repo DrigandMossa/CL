@@ -5,7 +5,9 @@ The clips come from the CherokeeLanguage audio collection
 Cherokee Nation word list, "We Are Learning Cherokee", "See Say Write" and the
 "Walc/WWACC" conversation lessons. `real_sources.json` says which clip is used for which
 app text; clips were matched by syllabary spelling or romanization and checked with the
-app's pronunciation checker.
+app's pronunciation checker. Single syllables missing from the collection are cut out of the
+"See Say Write" syllable drills, where the speaker reads a row of syllables with pauses between
+them (`start`/`end` in seconds; found by tool/audio/find_drill_syllables.py).
 
     git clone --depth 1 https://github.com/CherokeeLanguage/cherokee-audio-data /tmp/cad
     python3 tool/audio/import_real_audio.py /tmp/cad
@@ -38,13 +40,17 @@ def main(src):
     for text, s in sorted(sources.items()):
         name = key(text).replace('_20_', '_')
         out = REAL / f'{name}.wav'
+        # Syllables taken from a syllable drill ("Gv. Go. Te.") have start/end times in seconds.
+        cut = ['-ss', str(s['start']), '-to', str(s['end'])] if 'start' in s else []
+        fade = 'afade=t=in:d=0.01,areverse,afade=t=in:d=0.03,areverse,' if cut else ''
         subprocess.run(
-            ['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src / s['file']), '-af',
-             'silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.05,'
+            ['ffmpeg', '-y', '-loglevel', 'error', *cut, '-i', str(src / s['file']), '-af',
+             fade + 'silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.05,'
              'areverse,silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.1,areverse,'
              'loudnorm=I=-18:TP=-2,apad=pad_dur=0.15',
              '-ac', '1', '-ar', '22050', '-c:a', 'pcm_s16le', str(out)], check=True)
-        lines.append(f"| {text} | {name}.wav | {s['speaker']} | {DATASETS[s['dataset']]} | {s['license']} |")
+        where = DATASETS[s['dataset']] + (f" (cut from {Path(s['file']).name}, {s['start']}-{s['end']} s)" if cut else '')
+        lines.append(f"| {text} | {name}.wav | {s['speaker']} | {where} | {s['license']} |")
     (REAL / 'SOURCES.md').write_text('\n'.join(lines) + '\n')
     print(f'{len(sources)} real clips written to {REAL}')
 
