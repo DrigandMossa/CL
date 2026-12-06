@@ -40,7 +40,7 @@ def main(src):
     for text, s in sorted(sources.items()):
         name = key(text).replace('_20_', '_')
         out = REAL / f'{name}.wav'
-        # Syllables taken from a syllable drill ("Gv. Go. Te.") have start/end times in seconds.
+        # Pieces cut from a longer recording (a syllable drill, or one word of a sentence) have start/end in seconds.
         cut = ['-ss', str(s['start']), '-to', str(s['end'])] if 'start' in s else []
         fade = 'afade=t=in:d=0.01,areverse,afade=t=in:d=0.03,areverse,' if cut else ''
         subprocess.run(

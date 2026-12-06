@@ -55,6 +55,15 @@
   "speaker": "cno-m-chr_2",
   "transcription": "ᎠᏂ"
  },
+ "ᎠᏂᏣᎳᎩ": {
+  "dataset": "see-say-write",
+  "file": "see-say-write/mp3/0547-Lessons31_to_40-000232045.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "01-m-ssw-chr",
+  "transcription": "Sáɂdu iyáni ani:jalagi",
+  "start": 1.46,
+  "end": 2.48
+ },
  "ᎠᏍᎦᏯ": {
   "dataset": "cno-syllabary",
   "file": "cno/cno_cwl/Man.mp3",
@@ -567,6 +576,13 @@
   "speaker": "cno-m-chr_2",
   "transcription": "ᏂᎯ"
  },
+ "ᏂᎯᏃ": {
+  "dataset": "walc-1",
+  "file": "walc-1/mp3/0225-Chapter_3_3.6_3.6.12-000000000.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "03-f-walc1",
+  "transcription": "Nihihnò"
+ },
  "Ꮓ": {
   "dataset": "see-say-write",
   "file": "see-say-write/mp3/0932-Lessons61_to_70-000336525.mp3",
@@ -865,6 +881,13 @@
   "start": 3.82,
   "end": 4.24
  },
+ "ᏙᎯᏧ": {
+  "dataset": "walc-1",
+  "file": "walc-1/mp3/0156-Chapter_3_3.2_3.2.2-000000000.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "03-f-walc1",
+  "transcription": "Tò:hi̋ju?"
+ },
  "ᏙᎾᏓᎪᎲᎢ": {
   "dataset": "walc-1",
   "file": "walc-1/mp3/0152-Chapter_3_3.2_3.2.16-000000000.mp3",
@@ -880,6 +903,13 @@
   "recognizer_rank": 46,
   "speaker": "01-m-ssw-chr",
   "transcription": "Dū."
+ },
+ "ᏚᏯ": {
+  "dataset": "walc-1",
+  "file": "walc-1/mp3/1106-Chapter_8_8.5_8.5.5-000000205.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "04-m-walc1",
+  "transcription": "Tǔ:ya"
  },
  "Ꮫ": {
   "dataset": "see-say-write",
@@ -965,6 +995,15 @@
   "speaker": "01-m-ssw-chr",
   "transcription": "Jā."
  },
+ "ᏣᎳᎩ": {
+  "dataset": "see-say-write",
+  "file": "see-say-write/mp3/0591-Lessons31_to_40-000351565.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "01-m-ssw-chr",
+  "transcription": "Jalagi gawó:ni na ayó:ne:ga.",
+  "start": 0.01,
+  "end": 0.76
+ },
  "ᏣᏥ": {
   "dataset": "walc-1",
   "file": "walc-1/mp3/0032-Chapter_1_1.2_1.2.3-000000465.mp3",
@@ -1006,6 +1045,15 @@
   "recognizer_rank": 1,
   "speaker": "cno-f-chr_2",
   "transcription": "ᏥᏍᏚ"
+ },
+ "ᏥᏬᏂᎭ": {
+  "dataset": "walc-1",
+  "file": "walc-1/mp3/1022-Chapter_8_8.2_8.2_Speak_Present-000000195.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "04-m-walc1",
+  "transcription": "Jiwó:niha. Hiwó:niha. Gawó:niha. À:niwó:niha. Ì:diwó:niha.",
+  "start": 0.04,
+  "end": 1.67
  },
  "Ꮶ": {
   "dataset": "see-say-write",
@@ -1058,6 +1106,15 @@
   "recognizer_rank": 7,
   "speaker": "01-m-ssw-chr",
   "transcription": "Wā."
+ },
+ "ᏩᎭᏯ": {
+  "dataset": "walc-1",
+  "file": "walc-1/mp3/0590-Chapter_5_5.9_5.9.13-000000305.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "01-m-walc1",
+  "transcription": "Wahaya Nigawè:sgv̋",
+  "start": 0.04,
+  "end": 0.8
  },
  "ᏩᏙ": {
   "dataset": "wwacc",
@@ -1156,6 +1213,15 @@
   "recognizer_rank": 3,
   "speaker": "01-m-ssw-chr",
   "transcription": "Yō."
+ },
+ "ᏲᎾ": {
+  "dataset": "walc-1",
+  "file": "walc-1/mp3/0650-Chapter_6_6.3_6.3.12-000000000.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "04-f-walc1",
+  "transcription": "Ǔ:tana Yǒ:na Á:ɂi.",
+  "start": 0.95,
+  "end": 1.82
  },
  "Ᏻ": {
   "dataset": "see-say-write",
