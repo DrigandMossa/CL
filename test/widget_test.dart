@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tsalagi_learn/data/course.dart';
+import 'package:tsalagi_learn/data/grammar_patterns.dart';
 import 'package:tsalagi_learn/data/strokes.dart';
 import 'package:tsalagi_learn/data/syllabary.dart';
 import 'package:tsalagi_learn/data/vocab.dart';
@@ -174,6 +175,27 @@ void main() {
           steps.where((e) => audioClips[(e as SpeakTask).text]!.$2).length,
           greaterThanOrEqualTo(steps.length ~/ 2),
         );
+      }
+    });
+
+    test('grammar practice uses only patterns with consistent prefixes', () {
+      for (final p in grammarPatterns) {
+        for (final f in p.forms) {
+          if (f.part.endsWith('-')) {
+            final prefix = f.part.split(' ').first;
+            expect(f.cherokee.startsWith(prefix), isTrue, reason: '${f.cherokee} should start with $prefix');
+          } else if (f.part.startsWith('Ꮷ')) {
+            expect(f.cherokee.endsWith('Ꮷ'), isTrue, reason: f.cherokee);
+          }
+        }
+      }
+      for (var seed = 0; seed < 30; seed++) {
+        final steps = buildGrammarPractice(random: Random(seed));
+        expect(steps.whereType<InfoCard>().length, 3);
+        for (final c in steps.whereType<Choice>()) {
+          expect(c.correct, inInclusiveRange(0, c.options.length - 1));
+          expect(c.options.toSet().length, c.options.length);
+        }
       }
     });
 

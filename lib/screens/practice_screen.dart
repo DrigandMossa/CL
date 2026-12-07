@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/course.dart';
+import '../data/grammar_patterns.dart';
 import '../data/syllabary.dart';
 import '../state/progress.dart';
 import '../theme.dart';
@@ -82,6 +83,19 @@ class PracticeScreen extends StatelessWidget {
               MaterialPageRoute(
                 builder: (_) =>
                     LessonScreen(title: 'Speaking practice', exercises: buildSpeakingPractice(progress.completed)),
+              ),
+            );
+          },
+        ),
+        card(
+          'Grammar patterns',
+          'See how prefixes and endings change a word: who is speaking, whose it is, plurals and questions. Then use them on new words. +8 XP',
+          Icons.account_tree_outlined,
+          const Color(0xFF5B4B8A),
+          () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => LessonScreen(title: 'Grammar patterns', exercises: buildGrammarPractice()),
               ),
             );
           },

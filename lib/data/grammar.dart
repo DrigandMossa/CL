@@ -63,18 +63,18 @@ List<Exercise> grammarPronouns() => const [
   ),
   InfoCard(
     title: 'I, you, he or she',
-    big: 'ᏥᏬᏂᎭ\nᎭᏬᏂᎭ\nᎦᏬᏂᎭ',
-    subtitle: 'tsi-  I    ·    ha-  you    ·    ga-  he/she',
+    big: 'ᏥᏬᏂᎭ\nᎯᏬᏂᎭ\nᎦᏬᏂᎭ',
+    subtitle: 'tsi-  I    ·    hi-  you    ·    ga-  he/she',
     body:
-        'ᏥᏬᏂᎭ tsiwoniha: I am speaking\nᎭᏬᏂᎭ hawoniha: you are speaking\n'
+        'ᏥᏬᏂᎭ tsiwoniha: I am speaking\nᎯᏬᏂᎭ hiwoniha: you are speaking\n'
         'ᎦᏬᏂᎭ gawoniha: he or she is speaking',
   ),
   Choice(
     prompt: 'Which word means "you are speaking"?',
-    options: ['ᏥᏬᏂᎭ', 'ᎭᏬᏂᎭ', 'ᎦᏬᏂᎭ'],
+    options: ['ᏥᏬᏂᎭ', 'ᎯᏬᏂᎭ', 'ᎦᏬᏂᎭ'],
     correct: 1,
     cherokeeOptions: true,
-    note: 'The prefix Ꭽ- (ha-) marks "you" (one person).',
+    note: 'The prefix Ꭿ- (hi-) marks "you" (one person).',
   ),
   Choice(
     prompt: 'What does ᎦᏬᏂᎭ mean?',
@@ -82,7 +82,7 @@ List<Exercise> grammarPronouns() => const [
     options: ['I am speaking', 'you are speaking', 'he or she is speaking'],
     correct: 2,
   ),
-  Choice(prompt: 'Which prefix means "I" in ᏥᏬᏂᎭ?', big: 'ᏥᏬᏂᎭ', options: ['Ꮵ tsi-', 'Ꮼ wo-', 'Ꭽ ha-'], correct: 0),
+  Choice(prompt: 'Which prefix means "I" in ᏥᏬᏂᎭ?', big: 'ᏥᏬᏂᎭ', options: ['Ꮵ tsi-', 'Ꮼ wo-', 'Ꭿ hi-'], correct: 0),
 ];
 
 List<Exercise> grammarPossession() => const [
