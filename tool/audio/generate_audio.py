@@ -207,6 +207,11 @@ def main():
         lines.append(f"  '{t}': ('{v['file']}', {str(v['real']).lower()}),")
     lines.append('};\n')
     (ROOT / 'lib' / 'data' / 'audio_manifest.dart').write_text('\n'.join(lines))
+    # Drop clips nothing refers to any more, so the app doesn't ship them.
+    used = {OUT / m['file'].removeprefix('audio/') for m in manifest.values()}
+    for f in [*OUT.glob('*.wav'), *REAL.glob('*.wav')]:
+        if f not in used:
+            f.unlink()
     print(f'{len(manifest)} clips ({sum(v["real"] for v in manifest.values())} real)')
 
 

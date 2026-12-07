@@ -30,8 +30,8 @@ class Word {
 const greetings = <Word>[
   Word('ᎣᏏᏲ', 'osiyo', 'hello', note: 'The everyday greeting.'),
   Word('ᏙᎯᏧ', 'dohitsu', 'how are you?', note: 'Literally "are you at peace?". The -tsu ending marks a question.'),
-  Word('ᎣᏏᏉ', 'osigwo', "I'm fine", note: 'A common answer to ᏙᎯᏧ.'),
-  Word('ᏂᎯᏃ', 'nihino', 'and you?', note: 'ᏂᎯ (nihi) "you" + -Ꮓ (-no) "and".'),
+  Word('ᎣᏏᏊ', 'osigwu', "I'm fine", note: 'A common answer to ᏙᎯᏧ.'),
+  Word('ᏂᎯᎾ', 'nihina', 'and you?', note: 'ᏂᎯ (nihi) means "you"; said back after answering ᏙᎯᏧ.'),
   Word('ᏩᏙ', 'wado', 'thank you'),
   Word('ᎥᎥ', 'vv', 'yes'),
   Word('ᎥᏝ', 'vtla', 'no'),
@@ -53,7 +53,7 @@ const numbers = <Word>[
   Word('ᎦᎵᏉᎩ', 'galigwogi', 'seven'),
   Word('ᏧᏁᎳ', 'tsunela', 'eight'),
   Word('ᏐᏁᎳ', 'sonela', 'nine'),
-  Word('ᎠᏍᎪᎯ', 'asgohi', 'ten'),
+  Word('ᏍᎪᎯ', 'sgohi', 'ten'),
 ];
 
 const people = <Word>[

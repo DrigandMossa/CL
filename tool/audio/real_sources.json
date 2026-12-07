@@ -121,6 +121,15 @@
   "speaker": "cno-f-chr_2",
   "transcription": "ᎠᏧᏣ"
  },
+ "ᎠᏫ": {
+  "dataset": "cno-syllabary",
+  "file": "cno/cno_cwl/Deer.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "cno-f-chr_2",
+  "transcription": "ᎠᏫ ᎢᎾᎨᎡᎯ",
+  "start": 0.0,
+  "end": 0.41
+ },
  "ᎠᏴᏫ": {
   "dataset": "walc-1",
   "file": "walc-1/mp3/0419-Chapter_5_5.1_5.1.26-000000000.mp3",
@@ -210,6 +219,15 @@
   "recognizer_rank": 1,
   "speaker": "01-m-walc1",
   "transcription": "Ő:sda"
+ },
+ "ᎣᏏᏊ": {
+  "dataset": "walc-1",
+  "file": "walc-1/mp3/0230-Chapter_3_3.6_3.6.3-000000000.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "03-f-walc1",
+  "transcription": "Gawó:ni:sgí Sà:gwű: O:sǐ:gwu",
+  "start": 2.95,
+  "end": 4.17
  },
  "ᎣᏏᏲ": {
   "dataset": "walc-1",
@@ -651,12 +669,12 @@
   "speaker": "cno-m-chr_2",
   "transcription": "ᏂᎯ"
  },
- "ᏂᎯᏃ": {
+ "ᏂᎯᎾ": {
   "dataset": "walc-1",
-  "file": "walc-1/mp3/0225-Chapter_3_3.6_3.6.12-000000000.mp3",
+  "file": "walc-1/mp3/0184-Chapter_3_3.4_3.4.1-000000000.mp3",
   "license": "CC BY-NC 4.0",
   "speaker": "03-f-walc1",
-  "transcription": "Nihihnò"
+  "transcription": "Nihinà?"
  },
  "Ꮓ": {
   "dataset": "see-say-write",
@@ -691,6 +709,15 @@
   "recognizer_rank": 1,
   "speaker": "cno-f-chr_5",
   "transcription": "ᏅᎩ"
+ },
+ "ᏅᏙ": {
+  "dataset": "cno-syllabary",
+  "file": "cno/cno_cwl/Sun.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "cno-m-chr_2",
+  "transcription": "ᏅᏙ ᎢᎦᎡᎯ",
+  "start": 0.0,
+  "end": 0.91
  },
  "ᏅᏯ": {
   "dataset": "cno-syllabary",
@@ -789,6 +816,13 @@
   "recognizer_rank": 1,
   "speaker": "01-m-ssw-chr",
   "transcription": "s"
+ },
+ "ᏍᎪᎯ": {
+  "dataset": "cno-syllabary",
+  "file": "cno/cno_cwl/Ten.mp3",
+  "license": "CC BY-NC 4.0",
+  "speaker": "cno-m-chr_2",
+  "transcription": "ᏍᎪᎯ"
  },
  "Ꮞ": {
   "dataset": "see-say-write",

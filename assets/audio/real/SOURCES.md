@@ -19,6 +19,7 @@ Recorded by fluent Cherokee speakers. Licensed CC BY-NC 4.0 (free, non-commercia
 | ᎠᏣᏗ | 13a0_13e3_13d7.wav | cno-f-chr_2 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | ᎠᏥᎸ | 13a0_13e5_13b8.wav | cno-f-chr_2 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | ᎠᏧᏣ | 13a0_13e7_13e3.wav | cno-f-chr_2 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
+| ᎠᏫ | 13a0_13eb.wav | cno-f-chr_2 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data (cut from Deer.mp3, 0.0-0.41 s) | CC BY-NC 4.0 |
 | ᎠᏴᏫ | 13a0_13f4_13eb.wav | 01-m-walc1 | "We Are Learning Cherokee", Cherokee Nation, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꭱ | 13a1.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data (cut from 0704-Lessons41_to_50-000274485.mp3, 5.28-5.62 s) | CC BY-NC 4.0 |
 | ᎡᎵᏏ | 13a1_13b5_13cf.wav | 01-m-walc1 | "We Are Learning Cherokee", Cherokee Nation, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
@@ -30,6 +31,7 @@ Recorded by fluent Cherokee speakers. Licensed CC BY-NC 4.0 (free, non-commercia
 | ᎢᏤᎢᏳᏍᏗ | 13a2_13e4_13a2_13f3_13cd_13d7.wav | cno-f-chr_2 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꭳ | 13a3.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | ᎣᏍᏓ | 13a3_13cd_13d3.wav | 01-m-walc1 | "We Are Learning Cherokee", Cherokee Nation, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
+| ᎣᏏᏊ | 13a3_13cf_13ca.wav | 03-f-walc1 | "We Are Learning Cherokee", Cherokee Nation, via CherokeeLanguage/cherokee-audio-data (cut from 0230-Chapter_3_3.6_3.6.3-000000000.mp3, 2.95-4.17 s) | CC BY-NC 4.0 |
 | ᎣᏏᏲ | 13a3_13cf_13f2.wav | 02-f-walc1 | "We Are Learning Cherokee", Cherokee Nation, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꭴ | 13a4.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | ᎤᎬᏫᏳᎯ | 13a4_13ac_13eb_13f3_13af.wav | 01-m-walc1 | "We Are Learning Cherokee", Cherokee Nation, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
@@ -81,11 +83,12 @@ Recorded by fluent Cherokee speakers. Licensed CC BY-NC 4.0 (free, non-commercia
 | Ꮑ | 13c1.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꮒ | 13c2.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | ᏂᎯ | 13c2_13af.wav | cno-m-chr_2 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
-| ᏂᎯᏃ | 13c2_13af_13c3.wav | 03-f-walc1 | "We Are Learning Cherokee", Cherokee Nation, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
+| ᏂᎯᎾ | 13c2_13af_13be.wav | 03-f-walc1 | "We Are Learning Cherokee", Cherokee Nation, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꮓ | 13c3.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data (cut from 0932-Lessons61_to_70-000336525.mp3, 0.03-0.54 s) | CC BY-NC 4.0 |
 | Ꮔ | 13c4.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꮕ | 13c5.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | ᏅᎩ | 13c5_13a9.wav | cno-f-chr_5 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
+| ᏅᏙ | 13c5_13d9.wav | cno-m-chr_2 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data (cut from Sun.mp3, 0.0-0.91 s) | CC BY-NC 4.0 |
 | ᏅᏯ | 13c5_13ef.wav | cno-m-chr_1 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꮖ | 13c6.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data (cut from 0462-Lessons21_to_30-000324605.mp3, 0.02-0.54 s) | CC BY-NC 4.0 |
 | Ꮗ | 13c7.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
@@ -97,6 +100,7 @@ Recorded by fluent Cherokee speakers. Licensed CC BY-NC 4.0 (free, non-commercia
 | ᏌᎪᏂᎨ | 13cc_13aa_13c2_13a8.wav | cno-m-chr_1 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | ᏌᏊ | 13cc_13ca.wav | cno-m-chr_2 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꮝ | 13cd.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
+| ᏍᎪᎯ | 13cd_13aa_13af.wav | cno-m-chr_2 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꮞ | 13ce.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data (cut from 0664-Lessons41_to_50-000148525.mp3, 1.27-1.81 s) | CC BY-NC 4.0 |
 | ᏎᎷ | 13ce_13b7.wav | cno-m-chr_1 | Cherokee Nation word list (cherokee.org), via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
 | Ꮟ | 13cf.wav | 01-m-ssw-chr | "See Say Write" Cherokee lessons, via CherokeeLanguage/cherokee-audio-data | CC BY-NC 4.0 |
